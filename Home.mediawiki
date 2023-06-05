@@ -1,5 +1,3 @@
-Welcome to the Cayuga wiki!
-
 '''''Work In Progress'''''
 
 This is a private cluster, accessible to only users in <tt>cayuga</tt> projects.
