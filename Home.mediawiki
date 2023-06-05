@@ -44,7 +44,7 @@ EDR Infiniband
 
 === File Systems ===
 
-See the [[Cayuga Filesystems]] page for more information.
+
 
 ==== Home Directories ====
 :* Path: <code><nowiki>~</nowiki></code> OR <code><nowiki>$HOME</nowiki></code> OR <code><nowiki>/home/fs01/<username></nowiki></code>
@@ -67,123 +67,27 @@ See the [[Cayuga Filesystems]] page for more information.
 
 === Requesting GPUs ===
 
-:* Some of the Nvidia A100s have MIG configured.
-:** MIG instances are intended for single-GPU tasks, especially ones that don't keep a full GPU busy, such as interactive work, debugging, testing, and jobs that only use a GPU some of the time. 
-:** It is recommended not to do GPU-GPU communication on MIG instances.
-:** Pay attention to which sizes are the most useful; they can be reconfigured periodically based on demand.
-:* Use [https://slurm.schedmd.com/archive/slurm-20.11.9/sinfo.html sinfo] to list the GPU resources available for scheduling:
 
-    $ sinfo -o "%20N  %10c  %10m  %50G"
-
-:* See the [https://www.cac.cornell.edu/wiki/index.php?title=Slurm#Requesting_GPUs Requesting GPUs] section for information on how to request GPUs on compute nodes for your jobs. There are multiple options to do this:
-:** <code><nowiki>-G 1</nowiki></code> to request 1 GPUs of any available type, total for this job (job should be flexible enough to work well with any size GPU).
-:** <code><nowiki>--gres=gpu:v100:<number of devices></nowiki></code> to request a certain number of V100 GPUs per node. 
-:** <code><nowiki>--gpus-per-task 1g.10gb:1</nowiki></code> to request 1 1g.10gb MIG instances per job task.
-:** <code><nowiki>--gpus-per-node 2g.20gb:2</nowiki></code> to request 2 2g.20gb MIG instances per job node. 
-:** <code><nowiki>--gpus a100:2</nowiki></code> to request 2 entire A100 GPUs, total for this job.
-:** See also the other <code><nowiki>--gpu*</nowiki></code> and <code><nowiki>*-per-gpu</nowiki></code> options in the slurm docs, e.g., to request RAM or CPUs proportional to the GPU count.
 
 === Job Containment === 
 
-:* [https://slurm.schedmd.com/archive/slurm-20.11.9/cgroups.html Cgroups] restrict jobs to the requested CPU, RAM, and GPU resources, and terminate all tasks when the job ends.
-:** Jobs will not use additional idle resources on the nodes, and will have a access to swap equal to 20% of the assigned RAM.
-:** If you don't request enough CPUs, your threads will still be restricted to the requested core count rather than spreading out and competing with other jobs. If you use multi-task jobs, keep in mind that <code>srun --pty</code> will generally grab all the allocated CPUs, while by default the allocated CPUs will be divided up among subtasks in terms of affinity (you can control this with <code>srun --cpu-bind=</code> options). 
-:** Disk cache for the files you use, memory fragmentation, etc., count towards RAM usage, so you might need more than you think; allocation of more RAM will fail or the kernel will start killing your processes if RAM is over-committed.
-:** Only the requested GPUs (or MIG instances) will be visible, e.g., to <code>nvidia-smi</code>.
-:** You can only <code>ssh</code> to a compute node if you have a running job, and the shell will run in the context of the job it finds (be careful if you have multiple jobs on the same node).
-:** You can run additional tasks in the context of an existing job (including an interactive shell) with <code><nowiki>srun --jobid <id></nowiki></code>.
-:*** This will assign specific resources from the job allocation by default, and in the case <code>--pty</code> it will want to allocate all of the resources. 
-:*** You will generally want to request to oversubscribe the job's resources with <code>-s</code> and specifically not allocate GPUs or other GRES to the new task with something like <code>--gres=none</code> or <code>-G 0</code>.
-:* Remember, hyperthreading is enabled on the cluster, so Slurm considers each physical core to consist of two logical CPUs.
-:* You can ensure that your MPI tasks use a full physical core each by specifying <code>-c 2</code> in your slurm job.
-:* Many tasks will perform best by requesting 2 CPUs per thread in the job (with an appropriate combination of <code>-c</code> and <code>-n</code> values, depending on program structure).
-
 === Partitions (Queues) ===
-
-:* There are x partitions (queues), which are used for access control on Cayuga:
-{| border="1" cellspacing="0" cellpadding="10"
-! Name
-! Nodes
-! Access
-! Description
-! Max Time Limit*
-|-
-| partition1
-| c00[17-22,71-76]
-| rab38_0001 group
-| GPU nodes (V100, A100)
-| 7 days
-|-
-| partition2
-| c00[01-16,31-70]
-| bs54_0001 group
-| Nodes imported from atlas cluster
-| 28 days
-|}
-
-(*) For any QOS available on this partition.
-
-:* These partitions are heterogeneous. 
-:* Most limits and other scheduling constraints are provided through other mechanisms (QOS, node features, associations).
-:* Choose a partition with <code>-p</code>; the default is '''atlas'''.
 
 === Hardware Features ===
 
 :* If you want your job to run on specific hardware types, you can specify constraints with <code>-C</code>.
-:* Features are defined for each node, reflecting various items that distinguish them:
-:** <code><nowiki>(westmere|skylake|icelake)</nowiki></code>: CPU architecture codename
-:** <code><nowiki>cpu-(x5670|x5690|6154|6348)</nowiki></code>: CPU Model
-:** <code><nowiki>[no-]simd-(sse4|avx2|avx512)</nowiki></code>: SIMD extensions supported (or not supported)
-:** <code><nowiki>(volta|ampere)</nowiki></code>: GPU architecture  codename
-:** <code><nowiki>[no-]gpu-(v100|a100|1g.10gb|2g.20gb|3g.40gb|4g.40gb|7g.80gb)</nowiki></code>: Specific GPU types present (or not)
-:** <code><nowiki>[no-]gpucc-(7.0|8.0)</nowiki></code>: Nvidia compute capability supported (or not)
-:** <code><nowiki>ib-(40g|100g)</nowiki></code>: Infiniband support/speed
-:** <code><nowiki>eth-(1g|10g)</nowiki></code>: Ethernet speed
-:** <code><nowiki>tmp-(hdd|ssd|nvme)</nowiki></code>: $TMPDIR disk type
-:** <code><nowiki>swap-(hdd|ssd|nvme|optane)</nowiki></code>: Swap space disk type
-:** <code><nowiki>(short|long|inter|bigmem)</nowiki></code>: Legacy partition names from Atlas2
-:** <code><nowiki>rack-(1|2|3|4)</nowiki></code>: Physical server location
-:* Use <code><nowiki>sinfo -eo "%35N %10w %10z %10m %230b"</nowiki></code> to see the active features on each node.
-:* Node weights are defined for each node, which will generally cause jobs use the highest-RAM and largest-GPU nodes last.
+
 
 === QOS ===
 
-:* Time limits and priority are specified by [https://slurm.schedmd.com/archive/slurm-20.11.9/qos.html QOS].
-:* Each partition has a QOS with default limits, with the prefix <code>p-</code>, i.e., '''p-xxxx''' and '''p-xxxx'''.
-:* The default job QOS for each user is '''normal''', which currently doesn't modify the partition QOS limits in any way; others can be chosen with the <code>-q</code> option.
-:* The '''low''', '''high''', and '''urgent''' QOS get modified priority, and have different time limits; '''high''' is sometimes restricted, and '''urgent''' always requires cluster owner permission.
-:** '''low''' is good to use for job arrays (also use slot limits for these), short and low-resource jobs that can squeeze in-between higher-resource jobs, or anything else that might flood the queue or block large amounts of resources for long periods of time, in addition to jobs that can wait.
-:** '''normal''' is for typical jobs using reasonable amounts of resources for reasonable runtimes.
-:** '''high''' is good to use for jobs that are higher priority (deadlines), need short turnaround (quick debugging, incremental testing on small datasets, or quick interactive work) or would otherwise get wrongly starved for resources; please coordinate usage with the other users who have queued jobs. It can also be used in some cases to jump ahead of your own queued jobs, but reducing the priority of the other job with <code>--nice</code> is better. '''Do not abuse.'''
-:* The '''l-low''', '''l-high''', and '''l-urgent''' QOS have longer time limits and are only allowed on the '''atlas''' partition.
-:* Use <code>sacctmgr show qos</code> for a current list of QOS and associated limits, and <code><nowiki>sacctmgr show assoc user=<username> account=bs54_0001</nowiki></code> for your own limits and QOS access.
+
 
 === Priority ===
 
-:* The priority calculation for queued jobs can be seen with the <code>sprio</code> command, and current priority coefficients can be seen in the output of <code>scontrol show config</code>.
-:* The job's QOS determines the overall job priority, and jobs in a higher priority tier will always be selected first for available resources.
-:* A fairshare policy generally causes jobs from users with lower usage to run earlier; use <code>sshare -a -A bs54_0001</code> to see current fairshare values.
-:* The job's age (time queued) also increases priority, so that jobs from high-usage users run eventually.
-:* You can reduce your job's priority voluntarily with the <code>--nice</code> option.
-:* Job size has a minimal effect.
-:* Related Slurm documentation:
-:** [https://slurm.schedmd.com/archive/slurm-20.11.9/priority_multifactor.html Multi-factor job priority]
-:** [https://slurm.schedmd.com/archive/slurm-20.11.9/qos.html QOS]
-:** [https://slurm.schedmd.com/archive/slurm-20.11.9/priority_multifactor3.html Fair-share algorithm]
-:** Commands: [https://slurm.schedmd.com/archive/slurm-20.11.9/sacctmgr.html sacctmgr], [https://slurm.schedmd.com/archive/slurm-20.11.9/sbatch.html sbatch], [https://slurm.schedmd.com/archive/slurm-20.11.9/scontrol.html scontrol], [https://slurm.schedmd.com/archive/slurm-20.11.9/sprio.html sprio], [https://slurm.schedmd.com/archive/slurm-20.11.9/sshare.html sshare]
+
 
 === Resource Limits ===
 
-:* There are resource limits configured at the partition, QOS, and association (e.g., individual user) level. In most cases, the most restrictive value out of all of these applies.
-:* Walltime limits vary across QOS and partitions.
-:* Resource limits will be added as needed; at times they have included:
-:** <code>GrpTRES</code>: Total GPU or other resources in use at once for a user (or other grouping).
-:** <code>GrpTRESRunMins</code>: Combines resources and remaining walltime so that larger-resource jobs must have shorter (remaining) walltimes.
-:** <code>MaxJobsAccrue</code>: Number of queued jobs that can accrue age priority.
-:** <code>MaxJobs</code>: Number of jobs that can be running at once.
-:* Get info on current limits with <code>scontrol show part</code>, <code>sacctmgr show qos</code>, <code>scontrol show assoc</code>, and <code>sacctmgr show assoc</code>.
-
-== Software ==
 
 === Environment Modules (Lmod) ===
 
@@ -284,8 +188,6 @@ Run software in the container using <code>singularity run</code>,<code>singulari
 ! Path
 ! Notes
 |-
-
-
 
 === Software Installation Requests ===
 
