@@ -220,5 +220,5 @@ Note: By default, your home directory will contain a <code>.bash_profile</code>,
 
 == Help ==
 :* Submit questions or requests at [https://www.cac.cornell.edu/help help] or by sending email to: [mailto:help@cac.cornell.edu help@cac.cornell.edu]. Please include Cayuga in the subject area.
-:* Password resets and changes: https://www.cac.cornell.edu/services/myacct.aspx
+:* Key management: https://www.cac.cornell.edu/services/myacct.aspx
 
