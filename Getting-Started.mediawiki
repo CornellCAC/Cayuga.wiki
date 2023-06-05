@@ -1,6 +1,6 @@
 == Overview ==
 
-This guide is intended to point you to resources to get started using the AIDA cluster, and to address issues new users often encounter.
+This guide is intended to point you to resources to get started using the Cayuga cluster, and to address issues new users often encounter.
 
 :* '''Don't run anything resource-intensive (significant RAM or CPU usage) directly on the head node.''' Things like compiling code, data transfers, single-threaded data pre-processing, and installing software in your own virtual environments are ok.
 :* Please be sure to carefully review the [[Home|main documentation]] before signficant usage. 
@@ -10,11 +10,8 @@ This guide is intended to point you to resources to get started using the AIDA c
 
 == New accounts ==
 
-:* Submit a [https://github.com/CornellCAC/AIDA/wiki#account-requests new account request].
-:* For new CAC users, [https://www.cac.cornell.edu/services/myacct.aspx reset your password] once the account is created.
-:* Connect to the cluster head node from a terminal window with SSH: <code><nowiki>ssh <username>@aida.cac.cornell.edu</nowiki></code>.
-:* (Optional) submit a CAC ticket to change your [https://github.com/CornellCAC/AIDA/wiki/#profile-tips default shell] to <code><nowiki>bash</nowiki></code> (or whatever you prefer). '''By default it's <code>sh</code>, which has some legacy behavior.'''
-:* Be careful about your user config files. You may want to link bash/sh profiles: <code><nowiki>ln -s ~/.bash_profile ~/.profile</nowiki></code> or call one from the other, especially if you didn't change your shell. '''If you leave things the way they are by default on your account, many things won't work quite as expected.'''
+:* Set up your private/public key with CAC 
+
 
 == Getting started guides ==
 
@@ -31,19 +28,6 @@ These CAC guides may be useful if this is your first time using an HPC cluster s
 :* [https://slurm.schedmd.com/archive/slurm-20.11.9/tutorials.html Slurm video tutorials]
 :* [https://www.cac.cornell.edu/wiki/index.php?title=Slurm CAC's Slurm overview]
 
-== Using git ==
-
-The easiest way to set this up, but not the safest, is to create a passwordless key pair for SSH and add the public key to your github account and the private key in <code><nowiki>~/.ssh/</nowiki></code>. Then add something like this to <code><nowiki>~/.ssh/config</nowiki></code>:
-
-<pre>
-Host github.coecis.cornell.edu
-    HostName github.coecis.cornell.edu
-    PreferredAuthentications publickey
-    IdentityFile ~/.ssh/<private_key_filename>
-</pre>
-
-To make things a bit safer, you can add a password to the keypair, and use ssh-agent so that you only have to enter the password once per session. You could run this inside a tmux session to have it live longer than your individual SSH session alone.
-
 == Using Miniconda/Anaconda ==
 
 :* Download and install [https://docs.conda.io/en/latest/miniconda.html#linux-installers Miniconda] (or Anaconda) in <code><nowiki>$HOME</nowiki></code>.
@@ -54,208 +38,8 @@ To make things a bit safer, you can add a password to the keypair, and use ssh-a
 
 == File transfers ==
 
-:* The best way to get your project code to the cluster is by keeping it in a git repo, and cloning it to <code><nowiki>$HOME</nowiki></code>. Be careful not to commit any credentials, keys, tokens, or other secrets to that repo though, and instead add them to a separate config file or store them in a separate location.
-:* You can also transfer files via the head node with SFTP (e.g., FileZilla), rsync, or any other tool based on SSH. 
-:* You can also use a tool like [https://rclone.org/ Rclone] (which you would install yourself in <code><nowiki>$HOME</nowiki></code>) to transfer files directly to/from cloud services like Box.
-:* Datasets can be transferred the same way, but in most cases should be stored in <code><nowiki>/mnt/beegfs/bulk/mirror/<your_netid>/<descriptive_name>/</nowiki></code>. See [[AIDA Filesystems]] for additional considerations.
-:* Consider leaving datasets containing many small files in a compressed and indexed archive (such as .zip) and extracting data directly into RAM as needed, rather than extracting to disk.
+:* Globus docs
 
 == Job examples ==
 
-=== Interactive work ===
 
-When using <code><nowiki>srun</nowiki></code> in this way for interactive work, your terminal session will be blocked and wait until the requested resources are available. Canceling the command, closing the parent shell, or exiting will cancel the job request as well (though certain conditions will prevent this, so you should always use a command like <code><nowiki>squeue</nowiki></code> or check the console output to verify that it was canceled or terminated).
-
-For interactive work, it is recommended to make your session robust to SSH disconnects, such as with <code><nowiki>tmux</nowiki></code> (<code><nowiki>mosh</nowiki></code> is also an option). First create a session:
-
-<pre>
-[username@aida ~]$ tmux new-session -s mysession
-</pre>
-
-For example, you can detach from this session at any time with <code>Ctrl-b d</code>, and the same will happen if SSH disconnects. Then you can reconnect to the existing session like this:
-
-<pre>
-[username@aida ~]$ tmux a -t mysession
-</pre>
-
-You can compile your code and do other light organizational/prep tasks on the head node. Then, for example, you can do the following to start a one-hour interactive job with a small GPU, 2 cores (4 logical CPUs or hyperthreads) and open a bash pseudoterminal for interactive work:
-
-<pre>
-[username@aida ~]$ srun --pty -p aida -J inter-1g.10gb-demo -G 1g.10gb:1 -c 4 -N 1 -n 1 --mem=7800M -t 1:00:00 bash
-</pre>
-
-The -N, -n, --mem, and -t values are optional here because they're actually the defaults; -J names the job so it's recognizable in the queue (also optional). Also consider whether you want a login ("bash -l") or non-login ("bash") shell. In this example, <code><nowiki>bash</nowiki></code> is just the command you want to run in your pseudoterminal, and it could be any command; however, you will likely want to run some kind of shell or interpreter for interactive work. Once the job is running, you can run your actual tasks and exit when done. In this example, we just inspect the available GPU(s) and exit:
-
-<pre>
-[username@c0075 ~]$ nvidia-smi -L
-GPU 0: NVIDIA A100 80GB PCIe (UUID: GPU-12e37e96-ef9b-09db-341d-a5b927e06127)
-  MIG 1g.10gb     Device  0: (UUID: MIG-35c600c7-1b16-533c-ba36-65ef46e3ae81)
-GPU 1: NVIDIA A100 80GB PCIe (UUID: GPU-b641f330-a81f-f44c-881e-bb2e15b8bf58)
-GPU 2: NVIDIA A100 80GB PCIe (UUID: GPU-c08aa9e0-f2bd-aa0f-6774-e76025b9b9ab)
-GPU 3: NVIDIA A100 80GB PCIe (UUID: GPU-650cf42b-27f6-3b0a-56bb-42af1e5495e0)
-[username@c0075 ~]$ exit
-logout
-</pre>
-
-Here's another example requesting a V100 GPU instead:
-
-<pre>
-[username@aida ~]$ srun --pty -p aida -J inter-v100-demo -G v100:1 -c 4 -N 1 -n 1 --mem=7800M -t 1:00:00 bash
-[username@c0019 ~]$ nvidia-smi -L
-GPU 0: Tesla V100-PCIE-16GB (UUID: GPU-b3ec5356-f48f-6c65-570e-6dd50d74776c)
-[username@c0019 ~]$ exit
-logout
-</pre>
-
-You can alternatively create a job allocation with <code><nowiki>salloc</nowiki></code> or <code><nowiki>sbatch</nowiki></code>, then use <code><nowiki>srun --pty --jobid=<jobid> bash</nowiki></code> to launch an interactive job step within that allocation (you may need to be careful about resource scheduling among the different steps in your job). 
-
-While interactive allocations can be useful for debugging and testing your code, and to understand the execution environment on the compute nodes, it's best to quickly transition to using batch jobs.
-
-=== Batch jobs ===
-
-A batch job will be queued to run automatically where and when the requested resources are available, without needing to keep a shell session open.
-
-The following script will do the same as the above, plus print additional information about the job environment:
-
-<pre>
-#!/bin/bash
-# Request the aida partition, which contains the GPU nodes.
-#SBATCH -p aida
-# Name the job so it's meaningful in the job list
-#SBATCH -J batch-demo
-# Request a total of one V100 GPU for the job (not per task or node).
-#SBATCH -G v100:1
-# Request 2 CPU cores (4 hyperthreads). This might make sense if you want one thread for computational tasks on the CPU like preprocessing input, and another for I/O tasks and communicating with the GPU.
-#SBATCH -c 4
-# Specify the resources should be assigned to a single task on one node.
-#SBATCH -N 1 -n 1
-# Request a total of 7.8GB RAM, which would also be the default for 4 CPUs.
-#SBATCH --mem=7800M
-# Request a walltime limit of 1 hour, which would also be the default.
-#SBATCH -t 1:00:00
-
-# Print the hostname of the node where the script is running, which is the first one in the allocation.
-echo "Hostname = `hostname`"
-
-# Print properties of job as submitted
-echo "SLURM_JOB_ID = $SLURM_JOB_ID"
-echo "SLURM_JOB_NAME = $SLURM_JOB_NAME"
-echo "SLURM_JOB_PARTITION = $SLURM_JOB_PARTITION"
-echo "SLURM_SUBMIT_HOST = $SLURM_SUBMIT_HOST"
-echo "SLURM_NTASKS = $SLURM_NTASKS"
-echo "SLURM_CPUS_PER_TASK = $SLURM_CPUS_PER_TASK"
-echo "SLURM_MEM_PER_NODE = $SLURM_MEM_PER_NODE"
-echo "SLURM_JOB_NUM_NODES = $SLURM_JOB_NUM_NODES"
-echo "SLURM_GPUS = $SLURM_GPUS"
-
-# Print properties of job as scheduled by Slurm
-echo "SLURM_JOB_NODELIST = $SLURM_JOB_NODELIST"
-echo "SLURMD_NODENAME = $SLURMD_NODENAME"
-echo "SLURM_TASKS_PER_NODE = $SLURM_TASKS_PER_NODE"
-echo "SLURM_JOB_CPUS_PER_NODE = $SLURM_JOB_CPUS_PER_NODE"
-echo "SLURM_CPUS_ON_NODE = $SLURM_CPUS_ON_NODE"
-echo "CUDA_VISIBLE_DEVICES = $CUDA_VISIBLE_DEVICES"
-
-(set -x; nvidia-smi -L)
-</pre>
-
-Assuming it's named <code><nowiki>batch-demo.sh</nowiki></code>, the output will be like the following:
-
-<pre>
-[ username@aida ~ ]$ sbatch batch-demo.sh
-Submitted batch job 610459
-[ username@aida ~ ]$ cat slurm-610459.out
-Hostname = c0019
-SLURM_JOB_ID = 610459
-SLURM_JOB_NAME = batch-demo
-SLURM_JOB_PARTITION = aida
-SLURM_SUBMIT_HOST = aida.cac.cornell.edu
-SLURM_NTASKS = 1
-SLURM_CPUS_PER_TASK = 4
-SLURM_MEM_PER_NODE = 7800
-SLURM_JOB_NUM_NODES = 1
-SLURM_GPUS = v100:1
-SLURM_JOB_NODELIST = c0019
-SLURMD_NODENAME = c0019
-SLURM_TASKS_PER_NODE = 1
-SLURM_JOB_CPUS_PER_NODE = 4
-SLURM_CPUS_ON_NODE = 4
-CUDA_VISIBLE_DEVICES = 0
-+ nvidia-smi -L
-GPU 0: Tesla V100-PCIE-16GB (UUID: GPU-b3ec5356-f48f-6c65-570e-6dd50d74776c)
-</pre>
-
-Similar script in python (assumes you're in an environment with torch installed):
-
-<pre>
-#!/bin/env python3
-# Request the aida partition, which contains the GPU nodes.
-#SBATCH -p aida
-# Name the job so it's meaningful in the job list
-#SBATCH -J batch-demo
-# Request a total of one V100 GPU for the job (not per task or node).
-#SBATCH -G v100:1
-# Request 2 CPU cores (4 hyperthreads). This might make sense if you want one thread for computational tasks on the CPU like preprocessing input, and another for I/O tasks and communicating with the GPU.
-#SBATCH -c 4
-# Specify the resources should be assigned to a single task on one node.
-#SBATCH -N 1 -n 1
-# Request a total of 7.8GB RAM, which would also be the default for 4 CPUs.
-#SBATCH --mem=7800M
-# Request a walltime limit of 1 hour, which would also be the default.
-#SBATCH -t 1:00:00
-
-import os
-import torch
-
-# Print the hostname of the node where the script is running, which is the first one in the allocation.
-print(f"Hostname = {os.uname().nodename}")
-
-# Print properties of job as submitted
-print(f"SLURM_JOB_ID = {os.getenv('SLURM_JOB_ID')}")
-print(f"SLURM_JOB_NAME = {os.getenv('SLURM_JOB_NAME')}")
-print(f"SLURM_JOB_PARTITION = {os.getenv('SLURM_JOB_PARTITION')}")
-print(f"SLURM_SUBMIT_HOST = {os.getenv('SLURM_SUBMIT_HOST')}")
-print(f"SLURM_NTASKS = {os.getenv('SLURM_NTASKS')}")
-print(f"SLURM_CPUS_PER_TASK = {os.getenv('SLURM_CPUS_PER_TASK')}")
-print(f"SLURM_MEM_PER_NODE = {os.getenv('SLURM_MEM_PER_NODE')}")
-print(f"SLURM_JOB_NUM_NODES = {os.getenv('SLURM_JOB_NUM_NODES')}")
-print(f"SLURM_GPUS = {os.getenv('SLURM_GPUS')}")
-
-# Print properties of job as scheduled by Slurm
-print(f"SLURM_JOB_NODELIST = {os.getenv('SLURM_JOB_NODELIST')}")
-print(f"SLURMD_NODENAME = {os.getenv('SLURMD_NODENAME')}")
-print(f"SLURM_TASKS_PER_NODE = {os.getenv('SLURM_TASKS_PER_NODE')}")
-print(f"SLURM_JOB_CPUS_PER_NODE = {os.getenv('SLURM_JOB_CPUS_PER_NODE')}")
-print(f"SLURM_CPUS_ON_NODE = {os.getenv('SLURM_CPUS_ON_NODE')}")
-print(f"CUDA_VISIBLE_DEVICES = {os.getenv('CUDA_VISIBLE_DEVICES')}")
-
-print("Device List:")
-for i in range(torch.cuda.device_count()):
-    print(f"GPU {i} : {torch.cuda.get_device_name(i)}")
-</pre>
-
-With output if named <code><nowiki>batch-demo.py</nowiki></code>:
-
-<pre>
-[ username@aida ~ ]$ sbatch batch-demo.py
-Submitted batch job 610482
-[ username@aida ~ ]$ cat slurm-610482.out
-Hostname = c0018
-SLURM_JOB_ID = 610482
-SLURM_JOB_NAME = batch-demo
-SLURM_JOB_PARTITION = aida
-SLURM_SUBMIT_HOST = aida.cac.cornell.edu
-SLURM_NTASKS = 1
-SLURM_CPUS_PER_TASK = 4
-SLURM_MEM_PER_NODE = 7800
-SLURM_JOB_NUM_NODES = 1
-SLURM_GPUS = v100:1
-SLURM_JOB_NODELIST = c0018
-SLURMD_NODENAME = c0018
-SLURM_TASKS_PER_NODE = 1
-SLURM_JOB_CPUS_PER_NODE = 4
-SLURM_CPUS_ON_NODE = 4
-CUDA_VISIBLE_DEVICES = 0
-Device List:
-GPU 0 : Tesla V100-PCIE-16GB
-</pre>
