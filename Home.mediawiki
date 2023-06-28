@@ -35,9 +35,8 @@ EDR Infiniband
 
 === Scheduler ===
 :* The cluster scheduler is [https://slurm.schedmd.com/archive/slurm-22.05.2/ Slurm v22.05.2].
-:* If you need assistance submitting via slurm: 
-     [http://www.cac.cornell.edu/wiki/index.php?title=Slurm_Quick_Start Slurm Quick Start]
-     [http://www.cac.cornell.edu/wiki/index.php?title=Slurm Slurm Information]
+:* [http://www.cac.cornell.edu/wiki/index.php?title=Slurm_Quick_Start Slurm Quick Start]
+:* [http://www.cac.cornell.edu/wiki/index.php?title=Slurm Slurm Information]
 
 ==== Requesting GPUs ====
 
