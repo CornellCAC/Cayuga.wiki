@@ -31,7 +31,7 @@ EDR Infiniband
 ==== Athena ====
 :* Parallel File System (2.5P)
 :* Each of the cayuga projects will have a setup: /athena/cayuga_####/scratch/[cwid]
-:** /athena/cayuga_#### will also have a symlink to the "labname" as initially requested: [/athena/[labname] --> /athena/cayuga_####]
+:* There is also a symlink from the labname per cayuga project: /athena/[labname] --> /athena/cayuga_####
 
 === Scheduler ===
 :* The cluster scheduler is [https://slurm.schedmd.com/archive/slurm-22.05.2/ Slurm v22.05.2].
