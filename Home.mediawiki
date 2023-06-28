@@ -3,53 +3,24 @@
 :* Login node:  '''cayuga-login1.cac.cornell.edu'''   (access via ssh using public/private keys)
 :* Running Rocky 8.5 and built with OpenHPC 2 and [https://slurm.schedmd.com/archive/slurm-20.11.9/ Slurm 20.11.9]
 :* Cluster networking: EDR Infiniband
-:*  x GPU nodes  and y CPU nodes
-:** x with V100 GPUs (c00xx-c00xx)
-:** x with A100 GPUs (c00xx-c00xx)
-:** y CPU nodes
 :* New users might find the [[Getting Started]] information helpful
 
 === Hardware  ===
-
-{| border="1" cellspacing="0" cellpadding="10"
-! Partition
-! Node Names
-! CPU (Intel)
-! S:C:T
-! Clock
-! GPU (Nvidia)
-! RAM
-! Swap
-! $TMPDIR
-! SIMD
-! Hyperthreading
-|-
-| xxxxxx
-| partition2
-| Xeon 6154
-| 2:18:2
-| 3.00 GHz
-| (5) V100-16GB
-| 768 GB
-| 187 GB
-| 700 GB
-| AVX-512
-| On
-|-
-|}
+:*  Qty 1 A100 GPU node:
+     GPU 0: NVIDIA A100 80GB PCIe 
+     GPU 1: NVIDIA A100 80GB PCIe 
+     GPU 2: NVIDIA A100 80GB PCIe 
+     GPU 3: NVIDIA A100 80GB PCIe 
+:* Qty 1 CPU node (hyperthreading ON)
+        Boards=1 SocketsPerBoard=2 CoresPerSocket=28 ThreadsPerCore=2 RealMemory=768000
 
 === Networking ===
 EDR Infiniband
 
-
-=== File Systems ===
-
-
-
 ==== Home Directories ====
-:* Path: <code><nowiki>~</nowiki></code> OR <code><nowiki>$HOME</nowiki></code> OR <code><nowiki>/home/fs01/<username></nowiki></code>
+:* Path: <code><nowiki>~</nowiki></code> OR <code><nowiki>$HOME</nowiki></code> OR <code><nowiki>/home/fs01/<cwid></nowiki></code>
 :* Users' home directories are located on a NFS export from the Cayuga head node.
-:* Most data should go on ???, but certain things make more sense in your home directory:
+:* Most data should go in your /athena/project folder yet some smaller sets may make more sense to have in your $HOME:
 :** Scripts, code, profiles, and other files and user-installed software where this is the assumed location.
 :** Small datasets or low I/O applications that don't benefit from a high-performance filesystem.
 :** Data rarely or never accessed from compute nodes.
@@ -57,17 +28,17 @@ EDR Infiniband
 :* Data in users' home directories '''are NOT backed up'''; users are responsible for backing up their own data.
 
 ==== Athena ====
-:* Parallel File System 
-:* Path: <code>/mnt/??</code>
-:* Directories: 
+:* Parallel File System (2.5P)
+:* Each of the cayuga projects will have a setup: /athena/cayuga_####/scratch/[cwid]
+:** /athena/cayuga_#### will also have a symlink to the "labname" as initially requested: [/athena/[labname] --> /athena/cayuga_####]
 
 == Scheduler ==
-:* The cluster scheduler is [https://slurm.schedmd.com/archive/slurm-20.11.9/ Slurm v20.11.9].
-:* See the [https://www.cac.cornell.edu/wiki/index.php?title=Slurm Slurm documentation page] for details.
+:* The cluster scheduler is [https://slurm.schedmd.com/archive/slurm-22.05.2/ Slurm v22.05.2].
+:* If you need assistance submitting via slurm: 
+http://www.cac.cornell.edu/wiki/index.php?title=Slurm_Quick_Start
+http://www.cac.cornell.edu/wiki/index.php?title=Slurm
 
 === Requesting GPUs ===
-
-
 
 === Job Containment === 
 
@@ -106,9 +77,6 @@ $ module load <software>
 To unload a module:
 $ module unload <software>
 
-To swap compilers:
-$ module swap gnu9 intel
-
 Use "module spider" to find all possible modules and extensions.
 Use "module keyword key1 key2 ..." to search for all possible modules matching
 any of the "keys".
@@ -122,7 +90,7 @@ A lot of software can be installed in a user's <code><nowiki>$HOME</nowiki></cod
 
 ==== Python Virtual Environments (venv) ====
 
-Python versions 3.6 and 3.9 (and 2.7) are installed. By default, there is no alias for <code>python</code>, and <code>python3</code> defaults to version 3.6. So prior to overriding this in your own environment, you will likely want to specify <code>python3.9</code> explicitly.
+Python 3.6.8 is the default python. 
 
 Users can manage their own python environment (including installing needed modules) using virtual environments. Please see [https://packaging.python.org/guides/installing-using-pip-and-virtual-environments the documentation on virtual environments on python.org] for details.
 
