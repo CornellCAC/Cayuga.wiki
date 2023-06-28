@@ -17,6 +17,7 @@
 === Networking ===
 EDR Infiniband
 
+=== Storage ===
 ==== Home Directories ====
 :* Path: <code><nowiki>~</nowiki></code> OR <code><nowiki>$HOME</nowiki></code> OR <code><nowiki>/home/fs01/<cwid></nowiki></code>
 :* Users' home directories are located on a NFS export from the Cayuga head node.
@@ -32,32 +33,24 @@ EDR Infiniband
 :* Each of the cayuga projects will have a setup: /athena/cayuga_####/scratch/[cwid]
 :** /athena/cayuga_#### will also have a symlink to the "labname" as initially requested: [/athena/[labname] --> /athena/cayuga_####]
 
-== Scheduler ==
+=== Scheduler ===
 :* The cluster scheduler is [https://slurm.schedmd.com/archive/slurm-22.05.2/ Slurm v22.05.2].
 :* If you need assistance submitting via slurm: 
-http://www.cac.cornell.edu/wiki/index.php?title=Slurm_Quick_Start
-http://www.cac.cornell.edu/wiki/index.php?title=Slurm
+     [http://www.cac.cornell.edu/wiki/index.php?title=Slurm_Quick_Start Slurm Quick Start]
+     [http://www.cac.cornell.edu/wiki/index.php?title=Slurm Slurm Information]
 
-=== Requesting GPUs ===
+==== Requesting GPUs ====
 
-=== Job Containment === 
+==== Job Containment ==== 
 
-=== Partitions (Queues) ===
+==== Partitions (Queues) ====
 
-=== Hardware Features ===
+==== Hardware Features ====
 
 :* If you want your job to run on specific hardware types, you can specify constraints with <code>-C</code>.
-
-
-=== QOS ===
-
-
-
-=== Priority ===
-
-
-
-=== Resource Limits ===
+==== QOS ====
+==== Priority ====
+==== Resource Limits ====
 
 
 === Environment Modules (Lmod) ===
@@ -169,7 +162,7 @@ Software will generally only be installed system-wide if:
 
 === Default Shell ===
 
-Default shell for all CAC users is <code>sh</code>, but <code>bash</code> might work better as many tools assume certain features are available. However, <code>chsh</code> can't be used to change it. To change your own default shell (on all CAC clusters), submit a ticket to CAC.
+Default shell for all users is <code>sh</code>, yet <code>bash</code> might work better as many tools assume certain features are available. You will *not* be able to <code>chsh</code> to change it. To change your own default shell (on all CAC clusters), you do need to send a request to: scu@med.cornell.edu requesting a login shell change on the cayuga cluster. 
 
 Note: By default, your home directory will contain a <code>.bash_profile</code>, which might not be read with <code>sh</code> as your shell. If you don't want to have this changed to <code>bash</code>, using <code>.profile</code> instead might help (a symlink should work in this case if you want them to be the same).
 
@@ -177,7 +170,7 @@ Note: By default, your home directory will contain a <code>.bash_profile</code>,
 == Rules, Tips, and Best Practices ==
 :* '''Head node.''' Don't run jobs on the head node, as it can make things unresponsive for other users or in the worst case take down the whole cluster. It's ok to compile code, scan files, and do other minor administrative tasks on the head node though.
 :* '''Threads.''' If you have a multithreaded job, you might want to limit the number of threads to something like 1 or 2 per core reserved, or reserve one core per thread or two. The simplest way to do this is usually to use the <code>-c</code> with a value that is double the number of threads (e.g. if you want 4 cores/task, use <code>-c 8</code>). Slurm sees each core as being 2 CPUs due to hyperthreading, however, your program might not use hyperthreading well. Many multithreaded programs will default to the number of CPUs they see on the system, and are not aware of scheduled resources. We are now forcing CPU affinity, so jobs with too many threads should no longer interfere with other jobs (but might hurt their own performance).
-:* '''SIMD jobs / job arrays.''' If you are running many instances of the same job with different data or settings, please don't just launch tons of separate jobs in a loop. Use a [https://slurm.schedmd.com/archive/slurm-20.11.9/job_array.html job array] because they are easier to monitor, manage, and cancel. Be sure to set a slot limit (% notation) to avoid flooding the queue and allow others to use the resources too — as a rule of thumb, you should be using less than 25% of any in-demand resources such as GPUs. It's good for there to always be some idle resources in case someone needs to test something quickly, etc., using a small amount of resources. Also, please run such jobs at lower priority (using qos or <code>--nice</code>) when possible, or otherwise communicate directly with other users in case there's a problem. See the [https://github.coecis.cornell.edu/ics-research/ics-cluster-script-examples ics-research/ics-cluster-script-examples repository on COECIS Github] for an example.
+:* '''SIMD jobs / job arrays.''' If you are running many instances of the same job with different data or settings, please don't just launch tons of separate jobs in a loop. Use a [https://slurm.schedmd.com/archive/slurm-20.11.9/job_array.html job array] because they are easier to monitor, manage, and cancel. Be sure to set a slot limit (% notation) to avoid flooding the queue and allow others to use the resources too — as a rule of thumb, you should be using less than 25% of any in-demand resources such as GPUs. It's good for there to always be some idle resources in case someone needs to test something quickly, etc., using a small amount of resources. Also, please run such jobs at lower priority (using qos or nice) when possible, or otherwise communicate directly with other users in case there's a problem. See the [https://github.coecis.cornell.edu/ics-research/ics-cluster-script-examples ics-research/ics-cluster-script-examples repository on COECIS Github] for an example.
 :* '''Job priority / nice.''' Please follow the guidelines for QOS level, and use <code>--nice</code> as applicable. Keep in mind that if everyone runs at the highest priority all the time, the priority levels will become useless. See above.
 :* '''Storage performance.''' 
 :* '''Interactive use.''' 
