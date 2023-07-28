@@ -4,7 +4,7 @@
 :* Login node:  '''cayuga-login1.cac.cornell.edu'''   (access via ssh using public/private keys)
 :* Running Rocky 8.5 and built with OpenHPC 2 and [https://slurm.schedmd.com/archive/slurm-20.11.9/ Slurm 20.11.9]
 :* Cluster networking: EDR Infiniband
-:* New users might find the [[Getting Started]] information helpful
+:* New users might find the [[Getting Started on Cayuga]] information helpful
 
 === Hardware  ===
 :*  Qty 1 A100 GPU node:
