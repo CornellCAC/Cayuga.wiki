@@ -8,10 +8,9 @@ This guide is intended to point you to resources to get started using the Cayuga
 :* Read or ask about the implications of filesystem performance before running I/O intensive jobs.
 :* If you plan to use a large fraction of available resources, use long walltime limits, or queue many jobs at once (including with job arrays), please communicate with the other active/heavy users to coordinate your usage.
 
-== New accounts ==
+== New Cayuga accounts ==
 
-:* Set up your private/public key with CAC 
-
+:* Set up your private/public key with CAC [https://www.cac.cornell.edu/services/myacct.aspx Credentials for CAC Services]
 
 == Getting started guides ==
 
