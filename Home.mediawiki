@@ -181,6 +181,5 @@ Note: By default, your home directory will contain a <code>.bash_profile</code>,
 
 == Help ==
 :* Submit questions or requests by sending email to: [mailto:scu@med.cornell.edu scu@med.cornell.edu]. Please include Cayuga in the subject area.
-:* Credentials for CAC Services (Cayuga access requires ssh keys)
-: [https://www.cac.cornell.edu/services/myacct.aspx Credentials for CAC Services]
+:* Access to Cayuga requires ssh keys. [https://www.cac.cornell.edu/services/myacct.aspx Credentials for CAC Services]
 
