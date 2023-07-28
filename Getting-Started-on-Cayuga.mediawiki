@@ -11,6 +11,7 @@ This guide is intended to point you to resources to get started using the Cayuga
 == New Cayuga accounts ==
 
 :* Set up your private/public key with CAC [https://www.cac.cornell.edu/services/myacct.aspx Credentials for CAC Services]
+:* [https://www.cac.cornell.edu/wiki/index.php?title=Cayuga_Cluster Step by Step Instructions]
 
 == Getting started guides ==
 
