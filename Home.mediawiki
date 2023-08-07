@@ -162,7 +162,7 @@ Software will generally only be installed system-wide if:
 
 === Default Shell ===
 
-Default shell for all users is <code>sh</code>, yet <code>bash</code> might work better as many tools assume certain features are available. You will *not* be able to <code>chsh</code> to change it. To change your own default shell (on all CAC clusters), you do need to send a request to: scu@med.cornell.edu requesting a login shell change on the cayuga cluster. 
+Default shell for all users is <code>bash</code>. If you would like to request a different shell due to some tools having feature requirements, you may submit a request to have your shell changed. You will *not* be able to <code>chsh</code> to change it. To change your own default shell (on all CAC clusters), you do need to send a request to: scu@med.cornell.edu requesting a login shell change on the cayuga cluster. 
 
 Note: By default, your home directory will contain a <code>.bash_profile</code>, which might not be read with <code>sh</code> as your shell. If you don't want to have this changed to <code>bash</code>, using <code>.profile</code> instead might help (a symlink should work in this case if you want them to be the same).
 
