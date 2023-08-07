@@ -164,9 +164,6 @@ Software will generally only be installed system-wide if:
 
 Default shell for all users is <code>bash</code>. If you would like to request a different shell due to some tools having feature requirements, you may submit a request to have your shell changed. You will *not* be able to <code>chsh</code> to change it. To change your own default shell (on all CAC clusters), you do need to send a request to: scu@med.cornell.edu requesting a login shell change on the cayuga cluster. 
 
-Note: By default, your home directory will contain a <code>.bash_profile</code>, which might not be read with <code>sh</code> as your shell. If you don't want to have this changed to <code>bash</code>, using <code>.profile</code> instead might help (a symlink should work in this case if you want them to be the same).
-
-
 == Rules, Tips, and Best Practices ==
 :* '''Head node.''' Don't run jobs on the head node, as it can make things unresponsive for other users or in the worst case take down the whole cluster. It's ok to compile code, scan files, and do other minor administrative tasks on the head node though.
 :* '''Threads.''' If you have a multithreaded job, you might want to limit the number of threads to something like 1 or 2 per core reserved, or reserve one core per thread or two. The simplest way to do this is usually to use the <code>-c</code> with a value that is double the number of threads (e.g. if you want 4 cores/task, use <code>-c 8</code>). Slurm sees each core as being 2 CPUs due to hyperthreading, however, your program might not use hyperthreading well. Many multithreaded programs will default to the number of CPUs they see on the system, and are not aware of scheduled resources. We are now forcing CPU affinity, so jobs with too many threads should no longer interfere with other jobs (but might hurt their own performance).
