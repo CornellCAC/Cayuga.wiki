@@ -87,9 +87,31 @@ A lot of software can be installed in a user's <code><nowiki>$HOME</nowiki></cod
 
 ==== Python Virtual Environments (venv) ====
 
-Python 3.6.8 is the default python. 
+Python 3.11.5 is the default python. 
 
 Users can manage their own python environment (including installing needed modules) using virtual environments. Please see [https://packaging.python.org/guides/installing-using-pip-and-virtual-environments the documentation on virtual environments on python.org] for details.
+
+==== Anaconda (Miniconda) ====
+
+'''NOTE: Consider starting with Miniconda if you do not need a multitude of packages for it will be smaller, faster to install as well as update.'''
+:* Anaconda can be used to maintain custom environments for R, Python, and many other software packages, including alternate interpreter versions and dependencies.
+:* Reference to help decide if Miniconda is enough: https://conda.io/docs/user-guide/install/download.html
+:* Reference for Anaconda R Essentials: https://conda.io/docs/user-guide/tasks/use-r-with-conda.html
+:* Reference for Linux install: https://conda.io/docs/user-guide/install/linux.html
+:* Please take the tutorials to assist you with your management of conda packages:
+:** https://conda.io/docs/user-guide/tutorials/index.html 
+
+:* To Install miniconda in your home directory, follow: https://docs.conda.io/en/latest/miniconda.html
+
+<code><nowiki> 
+ mkdir -p ~/miniconda3 
+ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh
+ bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
+ rm -rf ~/miniconda3/miniconda.sh
+ ~/miniconda3/bin/conda init bash
+ logout and back in, or type: source .bashrc
+ You may also need to run: conda update -n base -c defaults conda
+</nowiki></code>
 
 ===== Create Virtual Environment =====
 
@@ -118,15 +140,6 @@ After activating your virtual environment, you can now install python modules fo
 * List installed python modules in the environment:
 <pre><nowiki>pip list modules</nowiki></pre>
 
-==== Anaconda (Miniconda) ====
-
-:* Anaconda can be used to maintain custom environments for R, Python, and other software, including alternate interpreter versions and dependencies.
-:* Reference to help decide if Miniconda is enough: https://conda.io/docs/user-guide/install/download.html
-:** NOTE: Consider starting with Miniconda if you do not need a multitude of packages for it will be smaller, faster to install as well as update.
-:* Reference for Anaconda R Essentials: https://conda.io/docs/user-guide/tasks/use-r-with-conda.html
-:* Reference for Linux install: https://conda.io/docs/user-guide/install/linux.html
-:* Please take the tutorials to assist you with your management of conda packages:
-:** https://conda.io/docs/user-guide/tutorials/index.html 
 
 ==== Singularity Containers ====
 
