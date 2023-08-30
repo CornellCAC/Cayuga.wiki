@@ -56,8 +56,8 @@ EDR Infiniband
 :* for a100 --gres=gpu:a100:<# of requested GPUs>
 :*
 :* example to have two a40 gpus assigned to your bash session
-<c>
-[<user>@cayuga-login1 ~]$ srun -p scu-gpu --gres=gpu:a40:2 --pty bash
+<pre>
+[cayuga-login1 ~]$ srun -p scu-gpu --gres=gpu:a40:2 --pty bash
 bash-4.4$ hostname
 g0002
 bash-4.4$ nvidia-smi
@@ -85,7 +85,7 @@ Wed Aug 30 15:46:06 2023
 |=======================================================================================|
 |  No running processes found                                                           |
 +---------------------------------------------------------------------------------------+
-</c>
+</pre>
 ==== Job Containment ==== 
 
 ==== Partitions (Queues) ====
