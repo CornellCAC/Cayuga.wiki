@@ -13,7 +13,13 @@
      GPU 1: NVIDIA A100 80GB PCIe 
      GPU 2: NVIDIA A100 80GB PCIe 
      GPU 3: NVIDIA A100 80GB PCIe 
-:* Qty 1 CPU node (hyperthreading ON)
+:* Qty 2 A40 GPU nodes each with:
+     GPU 0: NVIDIA A40: 48GB PCIe
+     GPU 1: NVIDIA A40: 48GB PCIe
+     GPU 2: NVIDIA A40: 48GB PCIe
+     GPU 3: NVIDIA A40: 48GB PCIe
+
+:* Qty 11 CPU nodes (hyperthreading ON)
         Boards=1 SocketsPerBoard=2 CoresPerSocket=28 ThreadsPerCore=2 RealMemory=768000
 
 === Networking ===
@@ -44,7 +50,8 @@ EDR Infiniband
 :* [http://www.cac.cornell.edu/wiki/index.php?title=Slurm Slurm Information]
 
 ==== Requesting GPUs ====
-
+:* To request specific numbers of GPUs (either a100 or a40)
+:* add this to your srun or sbatch "--gres=gpu:a40:<# ofrequested GPUs>"
 ==== Job Containment ==== 
 
 ==== Partitions (Queues) ====
