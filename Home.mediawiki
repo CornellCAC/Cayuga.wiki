@@ -49,6 +49,13 @@ EDR Infiniband
 :* [http://www.cac.cornell.edu/wiki/index.php?title=Slurm_Quick_Start Slurm Quick Start]
 :* [http://www.cac.cornell.edu/wiki/index.php?title=Slurm Slurm Information]
 
+==== Partitions (Queues) ====
+There are currently 2 partitions on the cayuga cluster that everyone can submit to at this time:
+* scu-cpu: PartitionName=scu-cpu Nodes=c00[01-11] Default=YES MaxTime=7-0
+* scu-gpu: Nodes=g000[1-3] Default=NO MaxTime=7-0 
+
+* Access to the above partitions is regulated through a slurm fairshare system. 
+
 ==== Requesting GPUs ====
 :* To request specific numbers of GPUs (either a40 or a100)
 :* add this to your srun or sbatch
@@ -88,7 +95,7 @@ Wed Aug 30 15:46:06 2023
 </pre>
 ==== Job Containment ==== 
 
-==== Partitions (Queues) ====
+
 
 ==== Hardware Features ====
 
