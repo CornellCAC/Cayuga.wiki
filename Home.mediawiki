@@ -105,29 +105,6 @@ Wed Aug 30 15:46:06 2023
 ==== Resource Limits ====
 
 
-=== Environment Modules (Lmod) ===
-
-Set up the working environment for each software package using the module command.  
-The module command will activate dependent modules if there are any. 
-<pre><nowiki>
-To show currently loaded modules:
-$ module list
-
-To show all available modules:
-$ module avail
-
-To load a module:
-$ module load <software>
-
-To unload a module:
-$ module unload <software>
-
-Use "module spider" to find all possible modules and extensions.
-Use "module keyword key1 key2 ..." to search for all possible modules matching
-any of the "keys".
-</nowiki></pre>
-
-It is possible to create your own [https://lmod.readthedocs.io/en/latest/020_advanced.html personal modulefiles] to support the software and settings you use.
 
 === User-Installed Software ===
 
@@ -210,9 +187,39 @@ Run software in the container using <code>singularity run</code>,<code>singulari
 === Software List ===
 {| border="1" cellspacing="0" cellpadding="10"
 ! Software
-! Path
+! Module to set PATH
 ! Notes
 |-
+! Matlab 2023
+! module load matlab/2023
+! 
+|-
+
+=== Environment Modules (Lmod) ===
+
+Set up your working environment for each software package using the module command.  
+The module command will activate dependent modules if there are any. 
+<pre><nowiki>
+To show all available modules (one of the best ways to discover software installed on the cluster):
+$ module avail
+
+To show currently loaded modules:
+$ module list
+
+
+
+To load a module:
+$ module load <software>
+
+To unload a module:
+$ module unload <software>
+
+Use "module spider" to find all possible modules and extensions.
+Use "module keyword key1 key2 ..." to search for all possible modules matching
+any of the "keys".
+</nowiki></pre>
+
+It is possible to create your own [https://lmod.readthedocs.io/en/latest/020_advanced.html personal modulefiles] to support the software and settings you use.
 
 === Software Installation Requests ===
 
