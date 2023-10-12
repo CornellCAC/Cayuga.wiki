@@ -244,7 +244,6 @@ Default shell for all users is <code>bash</code>. If you would like to request a
 :* '''Code development/testing/debugging.''' 
 :* '''Long-running jobs / checkpoint-and-resume.''' 
 
-
 == Help ==
 :* Submit questions or requests by sending email to: [mailto:scu@med.cornell.edu scu@med.cornell.edu]. Please include Cayuga in the subject area.
 :* Access to Cayuga requires ssh keys. [https://www.cac.cornell.edu/wiki/index.php?title=Cayuga_Cluster Step by Step Instructions] 
