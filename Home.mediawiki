@@ -8,18 +8,18 @@
 :* New users might find the [[Getting Started on Cayuga]] information helpful
 
 === Hardware  ===
-:*  Qty 1: A100 GPU node (g0001):
+:*  '''Qty 1: A100 GPU node (g0001)''':
      GPU 0: NVIDIA A100 80GB PCIe 
      GPU 1: NVIDIA A100 80GB PCIe 
      GPU 2: NVIDIA A100 80GB PCIe 
      GPU 3: NVIDIA A100 80GB PCIe 
-:* Qty 2: A40 GPU nodes each with (g000[2-3]):
+:* '''Qty 2: A40 GPU nodes each with (g000[2-3])''':
      GPU 0: NVIDIA A40: 48GB PCIe
      GPU 1: NVIDIA A40: 48GB PCIe
      GPU 2: NVIDIA A40: 48GB PCIe
      GPU 3: NVIDIA A40: 48GB PCIe
 
-:* Qty 11: CPU nodes (hyperthreading ON) (c00[-1-11]):
+:* '''Qty 11: CPU nodes (hyperthreading ON) (c00[-1-11])''':
         Boards=1 SocketsPerBoard=2 CoresPerSocket=28 ThreadsPerCore=2 RealMemory=768000
 
 === Networking ===
@@ -51,8 +51,8 @@ EDR Infiniband
 
 ==== Partitions (Queues) ====
 There are currently 2 partitions on the cayuga cluster that everyone can submit to at this time:
-* scu-cpu: PartitionName=scu-cpu Nodes=c00[01-11] Default=YES MaxTime=7-0
-* scu-gpu: Nodes=g000[1-3] Default=NO MaxTime=7-0 
+* '''scu-cpu''': PartitionName=scu-cpu Nodes=c00[01-11] Default=YES MaxTime=7-0
+* '''scu-gpu''': Nodes=g000[1-3] Default=NO MaxTime=7-0 
 
 * Access to the above partitions is regulated through a slurm fairshare system. 
 
