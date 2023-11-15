@@ -208,14 +208,10 @@ The module command will activate dependent modules if there are any.
   module list
 
 * Load a module:
-  module load <software>
+  module load [software_name/version] (as show in the output of module avail)
 
 * Unload a module:
-  module unload <software>
-
-Use "module spider" to find all possible modules and extensions.
-Use "module keyword key1 key2 ..." to search for all possible modules matching
-any of the "keys".
+  module unload [software_name/version]
 
 It is possible to create your own [https://lmod.readthedocs.io/en/latest/020_advanced.html personal modulefiles] to support the software and settings you use.
 
