@@ -56,12 +56,11 @@ There are currently 2 partitions on the cayuga cluster that everyone can submit 
 * Access to the above partitions is regulated through a slurm fairshare system. 
 
 ==== Requesting GPUs ====
-:* To request specific numbers of GPUs (either a40 or a100)
-:* add this to your srun or sbatch
-:* for a40 --gres=gpu:a40:<# of requested GPUs>
-:* for a100 --gres=gpu:a100:<# of requested GPUs>
-:*
-:* example to have two a40 gpus assigned to your bash session
+:* To request specific numbers of GPUs (either a40 or a100), you should add your request to your srun/sbatch:
+   for the a40:   --gres=gpu:a40:<# of requested GPUs>
+   for the a100:  --gres=gpu:a100:<# of requested GPUs>
+
+: '''example to have two a40 gpus assigned to your bash session'''
 <pre>
 [cayuga-login1 ~]$ srun -p scu-gpu --gres=gpu:a40:2 --pty bash
 bash-4.4$ hostname
