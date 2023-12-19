@@ -110,8 +110,6 @@ A lot of software can be installed in a user's <code><nowiki>$HOME</nowiki></cod
 
 ==== Python Virtual Environments (venv) ====
 
-Python 3.6.8 is the default python. 
-
 Users can manage their own python environment (including installing needed modules) using virtual environments. Please see [https://packaging.python.org/guides/installing-using-pip-and-virtual-environments the documentation on virtual environments on python.org] for details.
 
 ==== Anaconda (Miniconda) ====
