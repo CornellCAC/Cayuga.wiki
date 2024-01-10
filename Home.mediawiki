@@ -1,6 +1,6 @@
 == Cayuga General Information ==
 :* Cayuga is a private cluster with restricted access to members of '''cayuga_xxxx''' projects/groups.
-:* Access is restricted to connections from the [https://wcmcprd.service-now.com/myhelpdesk?id=search&spa=1&q=cisco%20secure%20client Weill] or [https://it.cornell.edu/cuvpn Ithaca] VPNs.
+:* Access is restricted to connections from the [https://its.weill.cornell.edu/services/wifi-networks/remote-access Weill] or [https://it.cornell.edu/cuvpn Ithaca] VPNs.
 :* For access to the Cayuga cluster send email to [mailto:scu@med.cornell.edu scu@med.cornell.edu]. Please include Cayuga in the subject area.
 :* Login node:  '''cayuga-login1.cac.cornell.edu'''   (access via ssh using public/private keys)
 :* Running Rocky 8.5 and built with OpenHPC 2 and [https://slurm.schedmd.com/archive/slurm-20.11.9/ Slurm 20.11.9]
