@@ -222,8 +222,8 @@ Run software in the container using <code>singularity run</code>,<code>singulari
 * login with your cwid and password that was provided upon running rstudio_run
 
 * '''When done using RStudio''', terminate the job by:
- Exit the RStudio Session ("power" button in the top right corner of the RStudio window)
- Issue the following command on the login node:
+ * Exit the RStudio Session ("power" button in the top right corner of the RStudio window)
+ * Issue the following command on the login node:
       scancel -f [your_job_id] 
 
 
