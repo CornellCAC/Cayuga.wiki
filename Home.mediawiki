@@ -190,6 +190,42 @@ Run software in the container using <code>singularity run</code>,<code>singulari
 ! module load matlab/2023
 ! 
 |-
+|-
+! Rstudio 2023 4.2.1
+! module load rstudio
+! 
+|-
+
+==== Using rstudio on the cluster example ====
+* Add to or create a new file on your laptop for: '''~/.ssh/config'''
+ Host cayuga-login1
+   Hostname cayuga-login1.cac.cornell.edu
+   IdentityFile ~/.ssh/your_cayuga_key
+   User your_cwid
+ Host c0001
+   Hostname c0001
+   IdentityFile ~/.ssh/your_cayuga_key
+   User your_cwid
+ Host c0002
+   Hostname c0002
+   IdentityFile ~/.ssh/your_cayuga_key
+   User your_cwid
+
+* Once the above has been added to your ~/.ssh/config file, '''login to cayuga-login1.cac.cornell.edu with your key'''
+* type: '''module load rstudio'''
+* type: '''rstudio_run '''
+* '''Follow the output'''.
+  i.e. say you are put on c0002, (and the above is in your .ssh/config file), open a new terminal window on your laptop and type: 
+     ssh -J your_cwid@cayuga-login1 -NL [port# provided in rstudio output]:localhost:[port# provided in rstudio output] your_cwid@c0002
+
+* Once the forwarding is setup (your above terminal window on your laptop will appear like it is hanging), '''bring up a browser''' on your local box with: '''http://localhost:[port# provided in the rstudio output]'''
+* login with your cwid and password that was provided upon running rstudio_run
+
+* When done using RStudio Server, terminate the job by:
+ ** Exit the RStudio Session ("power" button in the top right corner of the RStudio window)
+ **Issue the following command on the login node:
+      scancel -f [your_job_id] 
+
 
 === Environment Modules (Lmod) ===
 
