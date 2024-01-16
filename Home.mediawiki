@@ -197,7 +197,7 @@ Run software in the container using <code>singularity run</code>,<code>singulari
 |-
 
 ==== Using rstudio on the cluster example ====
-* Add to or create a new file on your laptop for: '''~/.ssh/config'''
+* Add to or create a new file on your laptop to add the login nodes and all hosts your may use with rstudio: '''~/.ssh/config'''
  Host cayuga-login1
    Hostname cayuga-login1.cac.cornell.edu
    IdentityFile ~/.ssh/your_cayuga_key
