@@ -18,7 +18,7 @@
     CPUs=128 Boards=1 SocketsPerBoard=2 CoresPerSocket=32 ThreadsPerCore=2 RealMemory=1024000
     GPU [0-3]: NVIDIA A40: 48GB PCIe
 
-:* '''Qty 11: CPU nodes (hyperthreading ON) (c00[-1-11])''', with each node containing:  
+:* '''Qty 11: CPU nodes (hyperthreading ON) (c00[01-11])''', with each node containing:  
     CPUs=112 Boards=1 SocketsPerBoard=2 CoresPerSocket=28 ThreadsPerCore=2 RealMemory=768000
 
 === Networking ===
