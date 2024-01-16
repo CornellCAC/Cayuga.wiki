@@ -215,15 +215,15 @@ Run software in the container using <code>singularity run</code>,<code>singulari
 * type: '''module load rstudio'''
 * type: '''rstudio_run '''
 * '''Follow the output'''.
-  i.e. say you are put on c0002, (and the above is in your .ssh/config file), open a new terminal window on your laptop and type: 
+  i.e. Let's say you are put on c0002, open a new terminal window on your laptop and type: 
      ssh -J your_cwid@cayuga-login1 -NL [port# provided in rstudio output]:localhost:[port# provided in rstudio output] your_cwid@c0002
 
 * Once the forwarding is setup (your above terminal window on your laptop will appear like it is hanging), '''bring up a browser''' on your local box with: '''http://localhost:[port# provided in the rstudio output]'''
 * login with your cwid and password that was provided upon running rstudio_run
 
-* When done using RStudio Server, terminate the job by:
- ** Exit the RStudio Session ("power" button in the top right corner of the RStudio window)
- **Issue the following command on the login node:
+* '''When done using RStudio''', terminate the job by:
+ Exit the RStudio Session ("power" button in the top right corner of the RStudio window)
+ Issue the following command on the login node:
       scancel -f [your_job_id] 
 
 
