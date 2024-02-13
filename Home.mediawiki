@@ -39,7 +39,9 @@ EDR Infiniband
 :* Parallel File System (2.5P)
 :* Each of the cayuga projects will have a setup: /athena/cayuga_####/scratch/[cwid]
 :* There is also a symlink from the labname per cayuga project: /athena/[labname] --> /athena/cayuga_####
+
 ===== Copying data to cayuga-login1 =====
+:* Recommended method of transferring files to the cayuga endpoint [https://www.cac.cornell.edu/wiki/index.php?title=File_Transfer_using_Globus]
 :* If you are using rsync to copy your data to the cayuga cluster, you do need to use your key just as you need to for login. An example rsync line: 
 :** rsync -avhP –progress /Path_to_FromDir_Data -e "ssh -i .ssh/your_cayuga_key" [cwid]@cayuga-login1.cac.cornell.edu:/athena/[labname]/scratch/[cwid]/
 
@@ -255,9 +257,6 @@ Software will generally only be installed system-wide if:
 :** Try <code>dnf search</code> as a quick check for package availability.
 :* It's required for licensing reasons, subject to additional direct approval by the cluster owner (potentially only the license infrastructure will be installed).
 :* It can't be installed by the mechanisms above, or is version-stable and widely used, with direct approval of the cluster owner. 
-
-=== Transferring files to cayuga ===
-* Recommended method of transferring files to the cayuga endpoint [https://www.cac.cornell.edu/wiki/index.php?title=File_Transfer_using_Globus]
 
 === Default Shell ===
 
