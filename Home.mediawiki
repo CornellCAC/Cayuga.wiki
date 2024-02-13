@@ -256,6 +256,8 @@ Software will generally only be installed system-wide if:
 :* It's required for licensing reasons, subject to additional direct approval by the cluster owner (potentially only the license infrastructure will be installed).
 :* It can't be installed by the mechanisms above, or is version-stable and widely used, with direct approval of the cluster owner. 
 
+=== Transferring files to cayuga ===
+* Recommended method of transferring files to the cayuga endpoint [https://www.cac.cornell.edu/wiki/index.php?title=File_Transfer_using_Globus]
 
 === Default Shell ===
 
