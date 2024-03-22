@@ -36,7 +36,7 @@ EDR Infiniband
 :* Data in users' home directories '''are NOT backed up'''; users are responsible for backing up their own data.
 
 ==== Athena ====
-:* Parallel File System (2.5P)
+:* Parallel File System (3.8P)
 :* Each of the cayuga projects will have a setup: /athena/cayuga_####/scratch/[cwid]
 :* There is also a symlink from the labname per cayuga project: /athena/[labname] --> /athena/cayuga_####
 
