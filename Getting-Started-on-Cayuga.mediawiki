@@ -11,7 +11,7 @@ This guide is intended to point you to resources to get started using the Cayuga
 == New Cayuga accounts ==
 
 :* Set up your private/public key with CAC [https://www.cac.cornell.edu/services/myacct.aspx Credentials for CAC Services]
-:* [https://www.cac.cornell.edu/wiki/index.php?title=Cayuga_Cluster Step by Step Instructions]
+:* [https://www.cac.cornell.edu/techdocs/clusters/cayuga/ Step by Step Instructions]
 
 == Getting started guides ==
 
@@ -19,7 +19,7 @@ This guide is intended to point you to resources to get started using the Cayuga
 
 These CAC guides may be useful if this is your first time using an HPC cluster similar to those hosted by CAC, as well as for many other tools that might be new to you. Note that many of the details are cluster-dependent and you will need to make substitutions in many commands:
 
-:* [https://www.cac.cornell.edu/wiki/index.php?title=Getting_Started_on_Private_Clusters CAC Getting Started on Private Clusters]
+:* [https://www.cac.cornell.edu/techdocs/clusters CAC Getting Started on Private Clusters]
 :* [https://cvw.cac.cornell.edu/topics CAC Virtual Workshops]
 
 === Slurm ===
