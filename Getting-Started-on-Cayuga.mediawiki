@@ -19,7 +19,7 @@ This guide is intended to point you to resources to get started using the Cayuga
 
 These CAC guides may be useful if this is your first time using an HPC cluster similar to those hosted by CAC, as well as for many other tools that might be new to you. Note that many of the details are cluster-dependent and you will need to make substitutions in many commands:
 
-:* [https://www.cac.cornell.edu/techdocs/clusters CAC Getting Started on Private Clusters]
+:* [https://www.cac.cornell.edu/techdocs/clusters#getting-started-on-private-clusters CAC Getting Started on Private Clusters]
 :* [https://cvw.cac.cornell.edu/topics CAC Virtual Workshops]
 
 === Slurm ===
