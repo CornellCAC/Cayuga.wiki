@@ -26,7 +26,7 @@ These CAC guides may be useful if this is your first time using an HPC cluster s
 
 :* [https://slurm.schedmd.com/archive/slurm-20.11.9/quickstart.html Slurm quick start]
 :* [https://slurm.schedmd.com/archive/slurm-20.11.9/tutorials.html Slurm video tutorials]
-:* [https://www.cac.cornell.edu/wiki/index.php?title=Slurm CAC's Slurm overview]
+:* [https://www.cac.cornell.edu/TechDocs/clusterinfo/slurm/ CAC's Slurm overview]
 
 == Using Miniconda/Anaconda ==
 
