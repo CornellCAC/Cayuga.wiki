@@ -220,6 +220,9 @@ Run software in the container using <code>singularity run</code>,<code>singulari
   i.e. Let's say you are put on c0002, open a new terminal window on your laptop and type: 
      ssh -J your_cwid@cayuga-login1 -NL [port# provided in rstudio output]:localhost:[port# provided in rstudio output] your_cwid@c0002
 
+
+	B. If not connected to VPN: ***Option B will only work if you previously had an account on the Greenberg cluster(aphrodite/pascal)***
+
 * Once the forwarding is setup (your above terminal window on your laptop will appear like it is hanging), '''bring up a browser''' on your local box with: '''http://localhost:[port# provided in the rstudio output]'''
 * login with your cwid and password that was provided upon running rstudio_run
 
