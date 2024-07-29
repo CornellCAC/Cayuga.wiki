@@ -9,17 +9,16 @@
 
 === Hardware  ===
 
-:* '''Qty 1: A100 GPU node (g0001)''', with each node containing:  
-  
-    CPUs=128 Boards=1 SocketsPerBoard=2 CoresPerSocket=32 ThreadsPerCore=2 RealMemory=1024000
-    GPU [0-3]: NVIDIA A100 80GB PCIe 
-     
-:* '''Qty 2: A40 GPU nodes each with (g000[2-3])''', with each node containing:  
-    CPUs=128 Boards=1 SocketsPerBoard=2 CoresPerSocket=32 ThreadsPerCore=2 RealMemory=1024000
-    GPU [0-3]: NVIDIA A40: 48GB PCIe
+:* '''Qty 1: A100 GPU node'''
+  * g0001: CPUs=128 Boards=1 SocketsPerBoard=2 CoresPerSocket=32 ThreadsPerCore=2 RealMemory=1024000
+              GPU [0-3]: NVIDIA A100: 80GB PCIe
+:* '''Qty 2: A40 GPU node'''
+  * g00[2-3]: CPUs=128 Boards=1 SocketsPerBoard=2 CoresPerSocket=32 ThreadsPerCore=2 RealMemory=1024000
+              GPU [0-3]: NVIDIA A40: 48GB PCIe
 
-:* '''Qty 11: CPU nodes (hyperthreading ON) (c00[01-11])''', with each node containing:  
-    CPUs=112 Boards=1 SocketsPerBoard=2 CoresPerSocket=28 ThreadsPerCore=2 RealMemory=768000
+:* '''Qty 21: CPU nodes (hyperthreading ON) '''
+  * c00[01-11]: CPUs=112 Boards=1 SocketsPerBoard=2 CoresPerSocket=28 ThreadsPerCore=2 RealMemory=768000
+  * c00[12-21]: CPUS=128 Boards=1 SocketsPerBoard=2 CoresPerSocket=32 ThreadsPerCore=2 RealMemory=512000
 
 === Networking ===
 EDR Infiniband
@@ -52,7 +51,7 @@ EDR Infiniband
 
 ==== Partitions (Queues) ====
 There are currently 2 partitions on the cayuga cluster that everyone can submit to at this time:
-* '''scu-cpu''': PartitionName=scu-cpu Nodes=c000[1-9] Default=YES MaxTime=7-0
+* '''scu-cpu''': PartitionName=scu-cpu Nodes=c00[01-21] Default=YES MaxTime=7-0
 * '''scu-gpu''': PartitionName=scu-gpu Nodes=g000[1-3] Default=NO MaxTime=7-0 
 
 * Access to the above partitions is regulated through a slurm fairshare system. 
