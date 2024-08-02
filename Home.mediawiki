@@ -7,6 +7,11 @@
 :* Cluster networking: EDR Infiniband
 :* New users might find the [[Getting Started on Cayuga]] information helpful
 
+=== Accessing the cayuga cluster  ===
+:* Once you have completed the form sent for gaining access to your account on the cayuga cluster, you will receive a welcome email guiding you through: https://www.cac.cornell.edu/techdocs/clusters/cayuga/
+:* '''Login nodes''': '''[cayuga-login1,cayuga-login2,cayuga-vis1].cac.cornell.edu'''
+:** You will have access to all 3 of the login nodes in order to: submit jobs to the scheduler, gain access to your project data files on the /athena storage and your home directories.
+
 === Hardware  ===
 
 :* '''Qty 1: A100 GPU node'''
