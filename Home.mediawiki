@@ -2,7 +2,6 @@
 :* Cayuga is a private cluster with restricted access to members of '''cayuga_xxxx''' projects/groups.
 :* Access is restricted to connections from the [https://its.weill.cornell.edu/services/wifi-networks/remote-access Weill] or [https://it.cornell.edu/cuvpn Ithaca] VPNs.
 :* For access to the Cayuga cluster send email to [mailto:scu@med.cornell.edu scu@med.cornell.edu]. Please include Cayuga in the subject area.
-:* Login node(s):  '''cayuga-login[1,2].cac.cornell.edu'''   -- access via ssh using [https://www.cac.cornell.edu/techdocs/clusters/cayuga/  public/private keys]
 :* Running Rocky 8.5 and built with OpenHPC 2 and [https://slurm.schedmd.com/archive/slurm-20.11.9/ Slurm 20.11.9]
 :* Cluster networking: EDR Infiniband
 :* New users might find the [[Getting Started on Cayuga]] information helpful
@@ -10,6 +9,7 @@
 === Accessing the cayuga cluster  ===
 :* Once you have completed the form sent for gaining access to your account on the cayuga cluster, you will receive a welcome email guiding you through: https://www.cac.cornell.edu/techdocs/clusters/cayuga/
 :* '''Login nodes''': '''[cayuga-login1,cayuga-login2,cayuga-vis1].cac.cornell.edu'''
+:** access via ssh using [https://www.cac.cornell.edu/techdocs/clusters/cayuga/  public/private keys]
 :** You will have access to all 3 of the login nodes in order to: submit jobs to the scheduler, gain access to your project data files on the /athena storage and your home directories.
 
 === Hardware  ===
