@@ -237,9 +237,9 @@ Run software in the container using <code>singularity run</code>,<code>singulari
 
 ==== Using jupyter notebook on the cluster example ====
 * Setup .ssh/config on your laptop:
-- Remove any section you have for 'Host' that has c000[1-9]
+- Remove any section you have for 'Host' that has c00[01-21]
 - Replace with: (or add to your .ssh/config)
- Host c000*
+ Host c00*
    IdentityFile ~/.ssh/[your_key_name]
    User [your_cwid]
    ProxyCommand ssh -i .ssh/[your_key_name] -W %h:%p cayuga-login1
