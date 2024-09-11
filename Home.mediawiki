@@ -236,9 +236,9 @@ Run software in the container using <code>singularity run</code>,<code>singulari
       scancel -f [your_job_id] 
 
 ==== Using jupyter notebook on the cluster example ====
-* Setup .ssh/config on your laptop:
+* Setup ~/.ssh/config on your laptop:
 - Remove any section you have for 'Host' that has c00[01-21]
-- Replace with: (or add to your .ssh/config)
+- Replace with: (or add to your ~/.ssh/config)
  Host c00*
    IdentityFile ~/.ssh/[your_key_name]
    User [your_cwid]
@@ -254,12 +254,14 @@ Run software in the container using <code>singularity run</code>,<code>singulari
 * type: hostname (to see what compute node you were put on)
 
 * Lets say you were put on c0001:
-   type: jupyter notebook --no-browser --ip 0.0.0.0 --port=8962
+   type (on c0001): jupyter notebook --no-browser --ip 0.0.0.0 --port=8962
+   NOTE: you will not receive a prompt back in your terminal window on c0001
 
-* back on mac xterm:
+* back on your laptop xterm:
   ssh -NL 127.0.0.1:8962:c0001:8962 c0001
+  NOTE: replace both whatever port # you used and the nodename in 2 places on the above line. Again - you will not receive a prompt back in your terminal window on your laptop]
 
-* in browser on mac:
+* in a browser on your laptop:
    put in the address for the line that starts with 'http://127.0.0.1:8962/?token= into your browser. Mine looked like:
   http://127.0.0.1:8962/?token=dd21318d568114149b7b169fad09466fc8683b5b1773fd0e
    (yanked & pasted from when jupyter notebook was started)
