@@ -237,6 +237,11 @@ Run software in the container using <code>singularity run</code>,<code>singulari
 
 ==== Using jupyter notebook on the cluster example ====
 * Setup ~/.ssh/config on your laptop:
+- Recommended to have: 
+   Host cayuga-login1
+     Hostname cayuga-login1.cac.cornell.edu
+     IdentityFile ~/.ssh/your_cayuga_key
+     User [your_cwid]
 - Remove any section you have for 'Host' that has c00[01-21]
 - Replace with: (or add to your ~/.ssh/config)
  Host c00*
