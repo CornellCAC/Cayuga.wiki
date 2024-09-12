@@ -236,40 +236,41 @@ Run software in the container using <code>singularity run</code>,<code>singulari
       scancel -f [your_job_id] 
 
 ==== Using jupyter notebook on the cluster example ====
-* Setup ~/.ssh/config on your laptop:
-- Recommended to have: 
+1. Setup ~/.ssh/config on your laptop:
+
    Host cayuga-login1
      Hostname cayuga-login1.cac.cornell.edu
      IdentityFile ~/.ssh/your_cayuga_key
      User [your_cwid]
-- Remove any section you have for 'Host' that has c00[01-21]
-- Replace with: (or add to your ~/.ssh/config)
- Host c00*
-   IdentityFile ~/.ssh/[your_key_name]
-   User [your_cwid]
-   ProxyCommand ssh -i .ssh/[your_key_name] -W %h:%p cayuga-login1
 
-* ssh -i .ssh/[your_key_name] [your_cwid]@cayuga-login1
+   Host c00*
+     IdentityFile ~/.ssh/[your_key_name]
+     User [your_cwid]
+     ProxyCommand ssh -i .ssh/[your_key_name] -W %h:%p cayuga-login1
 
+2. Login to one of the login nodes:
+ ssh -i ~/.ssh/[your_key_name] [your_cwid]@cayuga-login1
 
-* from cayuga-login1:
+3. From your terminal window on cayuga-login1, type:
   module load anaconda3
   srun --pty -n1 --mem=8G -p scu-cpu /bin/bash -i
 
-* type: hostname (to see what compute node you were put on)
+4. Be sure you know which compute node you were placed on; type:
+  hostname 
 
-* Lets say you were put on c0001:
-   type (on c0001): jupyter notebook --no-browser --ip 0.0.0.0 --port=8962
-   NOTE: you will not receive a prompt back in your terminal window on c0001
+5. Lets say you were put on c0001, still in the same terminal window you were placed on (i.e. c0001 in our example), type:
+   jupyter notebook --no-browser --ip 0.0.0.0 --port=8962
 
-* back on your laptop xterm:
-  ssh -NL 127.0.0.1:8962:c0001:8962 c0001
-  NOTE: replace both whatever port # you used and the nodename in 2 places on the above line. Again - you will not receive a prompt back in your terminal window on your laptop]
+NOTE: you will not receive a prompt back in this terminal window 
 
-* in a browser on your laptop:
-   put in the address for the line that starts with 'http://127.0.0.1:8962/?token= into your browser. Mine looked like:
+6. Back on your laptop terminal window, type:
+   ssh -NL 127.0.0.1:8962:c0001:8962 c0001
+
+NOTE: replace both whatever port # you used in step 5 and the nodename you were placed on from step 4 in 2 places on the above line. 
+Again - you will not receive a prompt back in your terminal window on your laptop.
+
+7. In a browser on your laptop, yank and paste the line that was last in the output of step 5. i.e. It should look something like:
   http://127.0.0.1:8962/?token=dd21318d568114149b7b169fad09466fc8683b5b1773fd0e
-   (yanked & pasted from when jupyter notebook was started)
 
 
 === Environment Modules (Lmod) ===
