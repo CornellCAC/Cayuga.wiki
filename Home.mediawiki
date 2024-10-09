@@ -10,7 +10,8 @@
 :* Once you have completed the form sent for gaining access via ssh to your account on the cayuga cluster, you will receive a welcome email guiding you through: https://www.cac.cornell.edu/techdocs/clusters/cayuga/
 :* '''Login nodes''': '''[cayuga-login1,cayuga-login2,cayuga-vis1].cac.cornell.edu'''
 :** access via ssh using [https://www.cac.cornell.edu/techdocs/clusters/cayuga/  public/private keys]
-:** You will have access to all 3 of the login nodes in order to: submit jobs to the scheduler, gain access to your project data files on the /athena storage and your home directories.
+:** You will have access to all 3 of the login nodes in order to: submit jobs to the scheduler, gain access to your project data files on the /athena storage and your home directories. 
+:* '''ALL''' jobs must be run via the slurm scheduler.  DO NOT run your jobs on the login nodes. We may cancel any jobs running on the login nodes rather than via the scheduler for this can affect all other users. If you need assistance running, please send email to: scu@med.cornell.edu
 
 === Hardware  ===
 
