@@ -44,6 +44,7 @@ EDR Infiniband
 :* Parallel File System (3.8P)
 :* Each of the cayuga projects will have a setup: /athena/cayuga_####/scratch/[cwid]
 :* There is also a symlink from the labname per cayuga project: /athena/[labname] --> /athena/cayuga_####
+:* Most all computing should be done in your /athena/cayuga_####/scratch/[cwid] (not in your $HOME) to avoid causing heavy I/O and affecting other users.
 
 ==== Copying data to cayuga-login1 ====
 :* Recommended method of transferring files to the cayuga endpoint [https://www.cac.cornell.edu/TechDocs/files/FileTransferGlobus/]
