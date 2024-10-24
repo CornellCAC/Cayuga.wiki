@@ -111,8 +111,6 @@ Wed Aug 30 15:46:06 2023
 ==== Priority ====
 ==== Resource Limits ====
 
-
-
 === User-Installed Software ===
 
 A lot of software can be installed in a user's <code><nowiki>$HOME</nowiki></code> directory without root access, or is easy to build from source. Please check for such options, as well as the virtual environment and container solutions described below before requesting system-wide software installation (unless there are licensing issues).
@@ -281,7 +279,6 @@ Again - you will not receive a prompt back in your terminal window on your lapto
 Set up your working environment for each software package using the module command.  
 The module command will activate dependent modules if there are any. 
 
-
 * Show all available modules:
   module avail
 
@@ -298,12 +295,15 @@ It is possible to create your own [https://lmod.readthedocs.io/en/latest/020_adv
 
 === Software Installation Requests ===
 
-Software will generally only be installed system-wide if:
+Software can generally be installed system-wide:
 
 :* It's a simple package install from a standard repository (Rocky, EPEL, OpenHPC-2) with no likely conflicts.
 :** Try <code>dnf search</code> as a quick check for package availability.
 :* It's required for licensing reasons, subject to additional direct approval by the cluster owner (potentially only the license infrastructure will be installed).
-:* It can't be installed by the mechanisms above, or is version-stable and widely used, with direct approval of the cluster owner. 
+:* It can't be installed by the mechanisms above, OR it is version-stable and used by >1 in your group. 
+:* Submit requests by sending email to: [mailto:scu@med.cornell.edu scu@med.cornell.edu]. Please include 'Cayuga' in the subject area.
+
+
 
 === Default Shell ===
 
