@@ -136,7 +136,7 @@ Users can manage their own python environment (including installing needed modul
  bash /athena/cayuga_0001/scratch/jhs3001/miniconda3/miniconda.sh -b -u -p /athena/cayuga_0001/scratch/jhs3001/miniconda3
  rm -rf /athena/cayuga_0001/scratch/jhs3001/miniconda3/miniconda.sh
  /athena/cayuga_0001/scratch/jhs3001/miniconda3/bin/conda init bash
- logout and back in, or type: source .bashrc
+ logout and back in, or type: source ~/.bashrc
  You may also need to run: conda update -n base -c defaults conda
 </nowiki></code>
 
