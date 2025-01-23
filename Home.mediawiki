@@ -50,7 +50,7 @@ EDR Infiniband
 :* Recommended method of transferring files to the cayuga endpoint [https://www.cac.cornell.edu/TechDocs/files/FileTransferGlobus/]
 :** cayuga globus endpoint is: cac#cayuga
 :* If you are using rsync to copy your data to the cayuga cluster, you do need to use your key just as you need to for login. An example rsync line: 
-:** rsync -avhP –progress /Path_to_FromDir_Data -e "ssh -i .ssh/your_cayuga_key" [cwid]@cayuga-login1.cac.cornell.edu:/athena/[labname]/scratch/[cwid]/
+:** rsync -avhP –progress /Path_to_FromDir_Data -e "ssh -i ~/.ssh/your_cayuga_key" [cwid]@cayuga-login1.cac.cornell.edu:/athena/[labname]/scratch/[cwid]/
 
 === Scheduler ===
 :* The cluster scheduler is [https://slurm.schedmd.com/archive/slurm-22.05.2/ Slurm v22.05.2].
