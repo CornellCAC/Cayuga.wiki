@@ -18,7 +18,7 @@
   * g0001: CPUs=128 Boards=1 SocketsPerBoard=2 CoresPerSocket=32 ThreadsPerCore=2 RealMemory=1024000
               GPU [0-3]: NVIDIA A100: 80GB PCIe
 :* '''Qty 2: A40 GPU node'''
-  * g00[2-3]: CPUs=128 Boards=1 SocketsPerBoard=2 CoresPerSocket=32 ThreadsPerCore=2 RealMemory=1024000
+  * g000[2-3]: CPUs=128 Boards=1 SocketsPerBoard=2 CoresPerSocket=32 ThreadsPerCore=2 RealMemory=1024000
               GPU [0-3]: NVIDIA A40: 48GB PCIe
 
 :* '''Qty 21: CPU nodes (hyperthreading ON) '''
