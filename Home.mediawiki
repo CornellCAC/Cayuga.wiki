@@ -97,17 +97,6 @@ Wed Aug 30 15:46:06 2023
 |  No running processes found                                                           |
 +---------------------------------------------------------------------------------------+
 </pre>
-==== Job Containment ==== 
-
-
-
-==== Hardware Features ====
-
-:* If you want your job to run on specific hardware types, you can specify constraints with <code>-C</code>.
-==== QOS ====
-==== Priority ====
-==== Resource Limits ====
-
 === User-Installed Software ===
 
 A lot of software can be installed in a user's <code><nowiki>$HOME</nowiki></code> directory without root access, or is easy to build from source. Please check for such options, as well as the virtual environment and container solutions described below before requesting system-wide software installation (unless there are licensing issues).
