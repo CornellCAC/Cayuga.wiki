@@ -52,8 +52,7 @@ EDR Infiniband
 
 === Scheduler ===
 :* The cluster scheduler is [https://slurm.schedmd.com/archive/slurm-22.05.2/ Slurm v22.05.2].
-:* [https://www.cac.cornell.edu/TechDocs/clusterinfo/slurmQS/ Slurm Quick Start]
-:* [https://www.cac.cornell.edu/TechDocs/clusterinfo/slurm/ Slurm Information]
+:* CAC Slurm Information [https://portal.cac.cornell.edu/TechDocs/clusterinfo/slurmQS/]
 
 ==== Partitions (Queues) ====
 There are currently 2 partitions on the cayuga cluster that everyone can submit to at this time:
