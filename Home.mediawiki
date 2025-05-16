@@ -172,11 +172,9 @@ Build a new image with <code>singularity build</code>, '''which usually must be 
 
 Run software in the container using <code>singularity run</code>,<code>singularity exec</code>, or <code>singularity shell</code>. Performance will likely be best if you copy the image to local disk on the compute node, or run it from the <code>HOME</code> filesystem (not BeeGFS). Remember that the container potentially works like a different OS distribution and software stack, even though it can access some host filesystems by default (such as HOME), so be careful about interactions with your existing environment (shell startup files, lmod, Anaconda, venv, etc.). Consider using the <code>-c</code> option or maintaining an environment specific to each container you use.
 
-
 === Software List ===
 * to see all list of software available, type: module avail
 ** see below
-
 
 ==== Using rstudio on the cluster example ====
 * Add to or create a new file on your laptop to add the login nodes and all hosts your may use with rstudio: '''~/.ssh/config'''
@@ -199,7 +197,6 @@ Run software in the container using <code>singularity run</code>,<code>singulari
 * '''Follow the output'''.
   i.e. Let's say you are put on c0002, open a new terminal window on your laptop and type: 
      ssh -J your_cwid@cayuga-login1 -NL [port# provided in rstudio output]:localhost:[port# provided in rstudio output] your_cwid@c0002
-
 
 	B. If not connected to VPN: ***Option B will only work if you previously had an account on the Greenberg cluster(aphrodite/pascal)***
 
@@ -278,8 +275,6 @@ Software can generally be installed system-wide:
 :* It can't be installed by the mechanisms above, OR it is version-stable and used by >1 in your group. 
 :* Submit requests by sending email to: [mailto:scu@med.cornell.edu scu@med.cornell.edu]. Please include 'Cayuga' in the subject area.
 
-
-
 === Default Shell ===
 
 Default shell for all users is <code>bash</code>. If you would like to request a different shell due to some tools having feature requirements, you may submit a request to have your shell changed. You will *not* be able to <code>chsh</code> to change it. To change your own default shell (on all CAC clusters), you do need to send a request to: scu@med.cornell.edu requesting a login shell change on the cayuga cluster. 
@@ -287,8 +282,8 @@ Default shell for all users is <code>bash</code>. If you would like to request a
 == Rules, Tips, and Best Practices ==
 :* '''Head node.''' Don't run jobs on the head node, as it can make things unresponsive for other users or in the worst case take down the whole cluster. It's ok to compile code, scan files, and do other minor administrative tasks on the head node though.
 
-:* '''Threads.''' If you have a multithreaded job, you might want to limit the number of threads to something like 1 or 2 per core reserved, or reserve one core per thread or two. The simplest way to do this is usually to use the '-c' with a value that is double the number of threads (e.g. if you want 4 cores/task, use '-c 8'). Slurm sees each core as being 2 CPUs due to hyperthreading, however, your program might not use hyperthreading well. Many multithreaded programs will default to the number of CPUs they see on the system, and are not aware of scheduled resources. We are now forcing CPU affinity, so jobs with too many threads should no longer interfere with other jobs (but might hurt their own performance). Ref: [https://cac.cornell.edu/TechDocs/clusterinfo/slurm/ More information re. threads]
-:* '''SIMD jobs / job arrays.''' If you are running many instances of the same job with different data or settings, please don't just launch tons of separate jobs in a loop. Use a [https://slurm.schedmd.com/archive/slurm-20.11.9/job_array.html job array] because they are easier to monitor, manage, and cancel. Be sure to set a slot limit (% notation) to avoid flooding the queue and allow others to use the resources too — as a rule of thumb, you should be using less than 25% of any in-demand resources such as GPUs. It's good for there to always be some idle resources in case someone needs to test something quickly, etc., using a small amount of resources. Also, please run such jobs at lower priority (using qos or nice) when possible, or otherwise communicate directly with other users in case there's a problem. See the [https://github.coecis.cornell.edu/ics-research/ics-cluster-script-examples ics-research/ics-cluster-script-examples repository on COECIS Github] for an example.
+:* '''Threads.''' If you have a multithreaded job, you might want to limit the number of threads to something like 1 or 2 per core reserved, or reserve one core per thread or two. The simplest way to do this is usually to use the '-c' with a value that is double the number of threads (e.g. if you want 4 cores/task, use '-c 8'). Slurm sees each core as being 2 CPUs due to hyperthreading, however, your program might not use hyperthreading well. Many multithreaded programs will default to the number of CPUs they see on the system, and are not aware of scheduled resources. We are now forcing CPU affinity, so jobs with too many threads should no longer interfere with other jobs (but might hurt their own performance). 
+:* '''SIMD jobs / job arrays.''' If you are running many instances of the same job with different data or settings, please don't just launch tons of separate jobs in a loop. Use a [https://slurm.schedmd.com/archive/slurm-22.05.2/job_array.html job array] because they are easier to monitor, manage, and cancel. Be sure to set a slot limit (% notation) to avoid flooding the queue and allow others to use the resources too — as a rule of thumb, you should be using less than 25% of any in-demand resources such as GPUs. It's good for there to always be some idle resources in case someone needs to test something quickly, etc., using a small amount of resources. Also, please run such jobs at lower priority (using qos or nice) when possible, or otherwise communicate directly with other users in case there's a problem. 
 :* '''Job priority / nice.''' Please follow the guidelines for QOS level, and use nice as applicable. Keep in mind that if everyone runs at the highest priority all the time, the priority levels will become useless. See above.
 
 :* '''Interactive use.''' 
