@@ -182,14 +182,11 @@ Run software in the container using <code>singularity run</code>,<code>singulari
    Hostname cayuga-login1.cac.cornell.edu
    IdentityFile ~/.ssh/your_cayuga_key
    User your_cwid
- Host c0001
-   Hostname c0001
+ Host c00*
    IdentityFile ~/.ssh/your_cayuga_key
    User your_cwid
- Host c0002
-   Hostname c0002
-   IdentityFile ~/.ssh/your_cayuga_key
-   User your_cwid
+   ProxyCommand ssh -i .ssh/your_cayuga_key -W %h:%p cayuga-login1
+
 
 * Once the above has been added to your ~/.ssh/config file, '''login to cayuga-login1.cac.cornell.edu with your key'''
 * type: '''module load rstudio'''
@@ -215,7 +212,6 @@ Run software in the container using <code>singularity run</code>,<code>singulari
      Hostname cayuga-login1.cac.cornell.edu
      IdentityFile ~/.ssh/your_cayuga_key
      User [your_cwid]
-
    Host c00*
      IdentityFile ~/.ssh/[your_key_name]
      User [your_cwid]
