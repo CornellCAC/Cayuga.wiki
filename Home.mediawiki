@@ -19,6 +19,8 @@
 :* '''Qty 2: A40 GPU node'''
   * g000[2-3]: CPUs=128 Boards=1 SocketsPerBoard=2 CoresPerSocket=32 ThreadsPerCore=2 RealMemory=1024000
               GPU [0-3]: NVIDIA A40: 48GB PCIe
+:* '''Qty 1: H100 GPU node''' [AllowedGroups=boudkerlab/cayuga_0024]
+  * g0004:     CPUS=128 Boards=1 SocketsPerBoard=2 CoresPerSocket=32 ThreadsPerCore=2 RealMemory=1031571 Gres=gpu:h100:4
 
 :* '''Qty 23: CPU nodes (hyperthreading ON) '''
   * c00[01-11]: CPUs=112 Boards=1 SocketsPerBoard=2 CoresPerSocket=28 ThreadsPerCore=2 RealMemory=768000
@@ -98,8 +100,8 @@ Wed Aug 30 15:46:06 2023
 :* '''SIMD jobs / job arrays.''' If you are running many instances of the same job with different data or settings, please don't just launch tons of separate jobs in a loop. Use a [https://slurm.schedmd.com/archive/slurm-25.05.0/job_array.html job array] because they are easier to monitor, manage, and cancel. 
 
 === Software ===
-* to see list of cluster-wide software available, type: module avail
-** see below
+* to see list of cluster-wide software available, reference below: 
+[https://github.com/CornellCAC/Cayuga/wiki#user-content-Environment_Modules_Lmod module avail]
 
 ==== User-Installed Software ====
 
