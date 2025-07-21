@@ -2,7 +2,7 @@
 :* Cayuga is a private cluster with restricted access to members of '''cayuga_xxxx''' projects/groups.
 :* Access is restricted to connections from the [https://its.weill.cornell.edu/services/wifi-networks/remote-access Weill] or [https://it.cornell.edu/cuvpn Ithaca] VPNs.
 :* For access to the Cayuga cluster send email to [mailto:scu@med.cornell.edu scu@med.cornell.edu]. Please include Cayuga in the subject area.
-:* Running Rocky 8.7 and built with OpenHPC 2 and [https://slurm.schedmd.com/archive/slurm-22.05.2/ Slurm 22.05.2]
+:* Running Rocky 8.7 and built with OpenHPC 2 and [https://slurm.schedmd.com/archive/slurm-25.05.0/ Slurm 25.05.0]
 :* Cluster networking: EDR Infiniband
 :* New users might find the [[Getting Started on Cayuga]] information helpful
 
@@ -51,7 +51,7 @@ EDR Infiniband
 :** rsync -avhP –progress /Path_to_FromDir_Data -e "ssh -i ~/.ssh/your_cayuga_key" [cwid]@cayuga-login1.cac.cornell.edu:/athena/[labname]/scratch/[cwid]/
 
 === Scheduler ===
-:* The cluster scheduler is [https://slurm.schedmd.com/archive/slurm-22.05.2/ Slurm v22.05.2].
+:* The cluster scheduler is [https://slurm.schedmd.com/archive/slurm-25.05.0/ Slurm v25.05.0].
 :* CAC Slurm Information [https://portal.cac.cornell.edu/TechDocs/clusterinfo/slurmQS/]
 
 ==== Partitions (Queues) ====
