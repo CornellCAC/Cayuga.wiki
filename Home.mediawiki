@@ -2,15 +2,14 @@
 :* Cayuga is a private cluster with restricted access to members of '''cayuga_xxxx''' projects/groups.
 :* Access is restricted to connections from the [https://its.weill.cornell.edu/services/wifi-networks/remote-access Weill] or [https://it.cornell.edu/cuvpn Ithaca] VPNs.
 :* For access to the Cayuga cluster send email to [mailto:scu@med.cornell.edu scu@med.cornell.edu]. Please include Cayuga in the subject area.
-:* Running Rocky 8.7 and built with OpenHPC 2 and [https://slurm.schedmd.com/archive/slurm-25.05.0/ Slurm 25.05.0]
+:* Running Rocky 8.7 and built with OpenHPC 2 and the slurm scheduler.
 :* Cluster networking: EDR Infiniband
-:* New users might find the [[Getting Started on Cayuga]] information helpful
 
 === Accessing the cayuga cluster  ===
 :* Once you have completed the form sent for gaining access via ssh to your account on the cayuga cluster, you will receive a welcome email guiding you through:  https://portal.cac.cornell.edu/TechDocs/clusters/cayugaportal/
-:* '''Login nodes''': '''[cayuga-login1,cayuga-login2,cayuga-vis1].cac.cornell.edu'''
+:* '''Login nodes''': '''cayuga-[login1,login2,vis1].cac.cornell.edu'''
 :** You will have access to all 3 of the login nodes in order to: submit jobs to the scheduler, gain access to your project data files on the /athena storage and your home directories. 
-:* '''ALL''' jobs must be run via the slurm scheduler.  DO NOT run your jobs on the login nodes. We may cancel any jobs running on the login nodes rather than via the scheduler for this can affect all other users. If you need assistance running, please send email to: scu@med.cornell.edu
+:* '''ALL''' jobs must be run via the slurm scheduler.  '''DO NOT''' run your jobs on the login nodes. We may cancel any jobs running on the login nodes rather than via the scheduler for this can affect all other users. If you need assistance running, please send email to: scu@med.cornell.edu
 
 === Hardware  ===
 
@@ -21,7 +20,7 @@
   * g000[2-3]: CPUs=128 Boards=1 SocketsPerBoard=2 CoresPerSocket=32 ThreadsPerCore=2 RealMemory=1024000
               GPU [0-3]: NVIDIA A40: 48GB PCIe
 
-:* '''Qty 21: CPU nodes (hyperthreading ON) '''
+:* '''Qty 23: CPU nodes (hyperthreading ON) '''
   * c00[01-11]: CPUs=112 Boards=1 SocketsPerBoard=2 CoresPerSocket=28 ThreadsPerCore=2 RealMemory=768000
   * c00[12-23]: CPUS=128 Boards=1 SocketsPerBoard=2 CoresPerSocket=32 ThreadsPerCore=2 RealMemory=512000
 
@@ -32,27 +31,23 @@ EDR Infiniband
 ==== Home Directories ====
 :* Path: <code><nowiki>~</nowiki></code> OR <code><nowiki>$HOME</nowiki></code> OR <code><nowiki>/home/fs01/<cwid></nowiki></code>
 :* Users' home directories are located on a NFS export from the Cayuga head node.
-:* Most data should go in your /athena/project folder yet some smaller sets may make more sense to have in your $HOME:
-:** Scripts, code, profiles, and other files and user-installed software where this is the assumed location.
-:** Small datasets or low I/O applications that don't benefit from a high-performance filesystem.
-:** Data rarely or never accessed from compute nodes.
-:** Applications where client-side caching is important: binaries, libraries, virtual/conda environments, Singularity containers (unless staging to /tmp on compute nodes is feasible).
+:* Most data should go in your /athena/project folder (NOT in your $HOME) to avoid causing heavy I/O and affecting other users. 
 :* Data in users' home directories '''are NOT backed up'''; users are responsible for backing up their own data.
 
 ==== Athena ====
-:* Parallel File System (6.4P)
+:* Parallel File System (7.6PB)
 :* Each of the cayuga projects will have a setup: /athena/cayuga_####/scratch/[cwid]
 :* There is also a symlink from the labname per cayuga project: /athena/[labname] --> /athena/cayuga_####
-:* Most all computing should be done in your /athena/cayuga_####/scratch/[cwid] (NOT in your $HOME) to avoid causing heavy I/O and affecting other users.
+:* Computing should be done in your /athena/cayuga_####/scratch/[cwid] (NOT in your $HOME) to avoid causing heavy I/O and affecting other users.
 
 ==== Copying data to cayuga-login1 ====
 :* Recommended method of transferring files to cayuga is using the cayuga endpoint, cac#globus: [https://portal.cac.cornell.edu/TechDocs/files/FileTransferGlobus/]
 :* If you are using rsync to copy your data to the cayuga cluster, you do need to use your key just as you need to for login. An example rsync line: 
 :** rsync -avhP –progress /Path_to_FromDir_Data -e "ssh -i ~/.ssh/your_cayuga_key" [cwid]@cayuga-login1.cac.cornell.edu:/athena/[labname]/scratch/[cwid]/
 
-=== Scheduler ===
+=== Slurm Scheduler ===
 :* The cluster scheduler is [https://slurm.schedmd.com/archive/slurm-25.05.0/ Slurm v25.05.0].
-:* CAC Slurm Information [https://portal.cac.cornell.edu/TechDocs/clusterinfo/slurmQS/]
+:* Do NOT run jobs on the login node(s), as it can make things unresponsive for other users or in the worst case take down the whole cluster. However, we understand you may compile code, scan files, and perform other minor administrative tasks on the login nodes.
 
 ==== Partitions (Queues) ====
 There are currently 2 partitions on the cayuga cluster that everyone can submit to at this time:
@@ -97,64 +92,64 @@ Wed Aug 30 15:46:06 2023
 |  No running processes found                                                           |
 +---------------------------------------------------------------------------------------+
 </pre>
-=== User-Installed Software ===
+==== Scheduler TIPS ====
+:* CAC Slurm Information [https://portal.cac.cornell.edu/TechDocs/clusterinfo/slurmQS/]
+:* '''Threads.''' If you have a multithreaded job, you might want to limit the number of threads to something like 1 or 2 per core reserved, or reserve one core per thread or two. The simplest way to do this is usually to use the '-c' with a value that is double the number of threads (e.g. if you want 4 cores/task, use '-c 8'). Slurm sees each core as being 2 CPUs due to hyperthreading, however, your program might not use hyperthreading well. Many multithreaded programs will default to the number of CPUs they see on the system, and are not aware of scheduled resources. We are now forcing CPU affinity, so jobs with too many threads should no longer interfere with other jobs (but might hurt their own performance). 
+:* '''SIMD jobs / job arrays.''' If you are running many instances of the same job with different data or settings, please don't just launch tons of separate jobs in a loop. Use a [https://slurm.schedmd.com/archive/slurm-25.05.0/job_array.html job array] because they are easier to monitor, manage, and cancel. 
 
-A lot of software can be installed in a user's <code><nowiki>$HOME</nowiki></code> directory without root access, or is easy to build from source. Please check for such options, as well as the virtual environment and container solutions described below before requesting system-wide software installation (unless there are licensing issues).
+=== Software ===
+* to see list of cluster-wide software available, type: module avail
+** see below
 
-==== Python Virtual Environments (venv) ====
+==== User-Installed Software ====
 
-Users can manage their own python environment (including installing needed modules) using virtual environments. Please see [https://packaging.python.org/guides/installing-using-pip-and-virtual-environments the documentation on virtual environments on python.org] for details.
+Software can be installed by you without root access (i.e from source and no licensing requirements) in your $HOME if needed without using heavy I/O. (Reference above) 
 
-==== Anaconda (Miniconda) ====
-
-'''NOTE: Consider starting with Miniconda if you do not need a multitude of packages for it will be smaller, faster to install as well as update.'''
+===== Python =====
+====== Python General Information ======
+:* '''NOTE:''' Consider starting with '''Miniconda''' if you do not need a multitude of packages for it will be smaller, faster to install as well as update.
 :* Anaconda can be used to maintain custom environments for R, Python, and many other software packages, including alternate interpreter versions and dependencies.
-:* Reference to help decide if Miniconda is enough: https://conda.io/docs/user-guide/install/download.html
 :* Reference for Anaconda R Essentials: https://conda.io/docs/user-guide/tasks/use-r-with-conda.html
-:* Reference for Linux install: https://conda.io/docs/user-guide/install/linux.html
 :* Please take the tutorials to assist you with your management of conda packages:
-:** https://conda.io/docs/user-guide/tutorials/index.html 
+:** https://conda.io/docs/user-guide/tutorials/index.html
 
-:* We recommend installing miniconda in your Athena directory (/athena/cayuga_0xxx/scratch/username)
+====== Anaconda (Miniconda) ======
+:* Reference to help decide if Miniconda is enough: https://conda.io/docs/user-guide/install/download.html
+:* miniconda INSTALLATION:
+:* Download and install [https://docs.conda.io/en/latest/miniconda.html#linux-installers Miniconda] (or Anaconda) in <code><nowiki>$HOME</nowiki></code>. Be sure to choose the Linux 64-bit installer with the Python version you need.
+:* We recommend '''installing miniconda in your Athena directory''' (/athena/cayuga_0xxx/scratch/[your_cwid])
 :** To Install miniconda in your athena directory, follow: https://docs.conda.io/en/latest/miniconda.html
-<code>example: <nowiki>mkdir -p /athena/cayuga_0001/scratch/jhs3001/miniconda3 
- wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O /athena/cayuga_0001/scratch/jhs3001/miniconda3/miniconda.sh
- bash /athena/cayuga_0001/scratch/jhs3001/miniconda3/miniconda.sh -b -u -p /athena/cayuga_0001/scratch/jhs3001/miniconda3
- rm -rf /athena/cayuga_0001/scratch/jhs3001/miniconda3/miniconda.sh
- /athena/cayuga_0001/scratch/jhs3001/miniconda3/bin/conda init bash
- logout and back in, or type: source ~/.bashrc
- You may also need to run: conda update -n base -c defaults conda
-</nowiki></code>
 
-===== Create Virtual Environment =====
+:** Reference Example: 
+:** <code><nowiki> mkdir -p /athena/cayuga_00##/scratch/[your_cwid]/miniconda3</nowiki></code>
+:** <code><nowiki> wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O </nowiki></code>
+:** <code><nowiki>/athena/cayuga_00##/scratch/[your_cwid]/miniconda3/miniconda.sh</nowiki></code>
+:** <code><nowiki>bash /athena/cayuga_00##/scratch/[your_cwid]/miniconda3/miniconda.sh -b -u -p /athena/cayuga_00##/scratch/[your_cwid]/miniconda3 </nowiki></code>
+:** <code><nowiki>rm -rf /athena/cayuga_00##/scratch/[your_cwid]/miniconda3/miniconda.sh</nowiki></code>
+:** <code><nowiki>/athena/cayuga_00##/scratch/[your_cwid]/miniconda3/bin/conda init bash</nowiki></code>
+:** logout and back in, or type: <code><nowiki>source ~/.bashrc</nowiki></code>
+:** You may also need to run: <code><nowiki>conda update -n base -c defaults conda</nowiki></code>
 
-You can '''create''' as many virtual environments, each in their own directory, as needed.
+====== Python Virtual Environments (venv) ======
+:* Users can manage their own python environment (including installing needed modules) using virtual environments. Please see [https://packaging.python.org/guides/installing-using-pip-and-virtual-environments the documentation on virtual environments on python.org] for details.
 
-* python3.9: <code><nowiki>python3.9 -m venv <your virtual environment directory></nowiki></code>
+:* You can '''create''' as many virtual environments, each in their own directory, as needed.
+:* python3.9: <code><nowiki>python3.9 -m venv <your virtual environment directory></nowiki></code>
+:* You need to '''activate''' a virtual environment before using it:
+:** <code><nowiki>source <your virtual environment directory>/bin/activate</nowiki></code>
 
-===== Activate Virtual Environment =====
+====== Install Python Packages Using pip ======
 
-You need to '''activate''' a virtual environment before using it:
+:* After activating your virtual environment, you can now install python packages for the activated environment:
 
-<code><nowiki>source <your virtual environment directory>/bin/activate</nowiki></code>
+:** It's always a good idea to update '''pip''' first: 
+:** <code><nowiki>pip install --upgrade pip </nowiki></code>
+:** Install the module:
+:** <code><nowiki> pip install <module name> </nowiki></code>
+:** List installed python modules in the environment:
+:** <code><nowiki> pip list modules </nowiki></code>
 
-Once such an environment is activated, both <code>python</code> and <code>python3</code> should become aliases for <code>python3.9</code>.
-
-===== Install Python Modules Using pip =====
-
-After activating your virtual environment, you can now install python modules for the activated environment:
-
-* It's always a good idea to update '''pip''' first: 
-<pre><nowiki>pip install --upgrade pip</nowiki></pre>
-
-* Install the module:
-<pre><nowiki>pip install <module name></nowiki></pre>
-
-* List installed python modules in the environment:
-<pre><nowiki>pip list modules</nowiki></pre>
-
-
-==== Singularity Containers ====
+===== Singularity Containers =====
 
 Singularity is a container system similar to Docker, but suitable for running in HPC environments without root access. You might want to use Singularity if:
 
@@ -170,11 +165,7 @@ Download an existing image with <code>singularity pull</code>, which doesn't req
 
 Build a new image with <code>singularity build</code>, '''which usually must be run on an outside machine where you have root access'''. Then you can upload it directly to the cluster to run, or transfer it through a container registry.
 
-Run software in the container using <code>singularity run</code>,<code>singularity exec</code>, or <code>singularity shell</code>. Performance will likely be best if you copy the image to local disk on the compute node, or run it from the <code>HOME</code> filesystem (not BeeGFS). Remember that the container potentially works like a different OS distribution and software stack, even though it can access some host filesystems by default (such as HOME), so be careful about interactions with your existing environment (shell startup files, lmod, Anaconda, venv, etc.). Consider using the <code>-c</code> option or maintaining an environment specific to each container you use.
-
-=== Software List ===
-* to see all list of software available, type: module avail
-** see below
+Run software in the container using <code>singularity run</code>,<code>singularity exec</code>, or <code>singularity shell</code>. Performance will likely be best if you copy the image to local disk on the compute node, or run it from the <code>HOME</code> filesystem (not BeeGFS). Remember that the container potentially works like a different OS distribution and software stack, even though it can access some host filesystems by default (such as HOME), so be careful about interactions with your existing environment (shell startup files, lmod, Anaconda, venv, etc.). Consider using the -c option or maintaining an environment specific to each container you use.
 
 ==== Using rstudio on the cluster example ====
 * Add to or create a new file on your laptop to add the login nodes and all hosts your may use with rstudio: '''~/.ssh/config'''
@@ -186,7 +177,6 @@ Run software in the container using <code>singularity run</code>,<code>singulari
    IdentityFile ~/.ssh/your_cayuga_key
    User your_cwid
    ProxyCommand ssh -i .ssh/your_cayuga_key -W %h:%p cayuga-login1
-
 
 * Once the above has been added to your ~/.ssh/config file, '''login to cayuga-login1.cac.cornell.edu with your key'''
 * type: '''module load rstudio'''
@@ -242,7 +232,7 @@ Again - you will not receive a prompt back in your terminal window on your lapto
   http://127.0.0.1:8962/?token=dd21318d568114149b7b169fad09466fc8683b5b1773fd0e
 
 
-=== Environment Modules (Lmod) ===
+==== Environment Modules (Lmod) ====
 
 Set up your working environment for each software package using the module command.  
 The module command will activate dependent modules if there are any. 
@@ -261,7 +251,7 @@ The module command will activate dependent modules if there are any.
 
 It is possible to create your own [https://lmod.readthedocs.io/en/latest/020_advanced.html personal modulefiles] to support the software and settings you use.
 
-=== Software Installation Requests ===
+==== Software Installation Requests ====
 
 Software can generally be installed system-wide:
 
@@ -275,18 +265,7 @@ Software can generally be installed system-wide:
 
 Default shell for all users is <code>bash</code>. If you would like to request a different shell due to some tools having feature requirements, you may submit a request to have your shell changed. You will *not* be able to <code>chsh</code> to change it. To change your own default shell (on all CAC clusters), you do need to send a request to: scu@med.cornell.edu requesting a login shell change on the cayuga cluster. 
 
-== Rules, Tips, and Best Practices ==
-:* '''Head node.''' Don't run jobs on the head node, as it can make things unresponsive for other users or in the worst case take down the whole cluster. It's ok to compile code, scan files, and do other minor administrative tasks on the head node though.
-
-:* '''Threads.''' If you have a multithreaded job, you might want to limit the number of threads to something like 1 or 2 per core reserved, or reserve one core per thread or two. The simplest way to do this is usually to use the '-c' with a value that is double the number of threads (e.g. if you want 4 cores/task, use '-c 8'). Slurm sees each core as being 2 CPUs due to hyperthreading, however, your program might not use hyperthreading well. Many multithreaded programs will default to the number of CPUs they see on the system, and are not aware of scheduled resources. We are now forcing CPU affinity, so jobs with too many threads should no longer interfere with other jobs (but might hurt their own performance). 
-:* '''SIMD jobs / job arrays.''' If you are running many instances of the same job with different data or settings, please don't just launch tons of separate jobs in a loop. Use a [https://slurm.schedmd.com/archive/slurm-22.05.2/job_array.html job array] because they are easier to monitor, manage, and cancel. Be sure to set a slot limit (% notation) to avoid flooding the queue and allow others to use the resources too — as a rule of thumb, you should be using less than 25% of any in-demand resources such as GPUs. It's good for there to always be some idle resources in case someone needs to test something quickly, etc., using a small amount of resources. Also, please run such jobs at lower priority (using qos or nice) when possible, or otherwise communicate directly with other users in case there's a problem. 
-:* '''Job priority / nice.''' Please follow the guidelines for QOS level, and use nice as applicable. Keep in mind that if everyone runs at the highest priority all the time, the priority levels will become useless. See above.
-
-:* '''Interactive use.''' 
-:* '''Interactive use with multiple windows.''' 
-:* '''Code development/testing/debugging.''' 
-:* '''Long-running jobs / checkpoint-and-resume.''' 
-
 == Help ==
 :* Submit questions or requests by sending email to: [mailto:scu@med.cornell.edu scu@med.cornell.edu]. Please include Cayuga in the subject area.
 
+:* [https://cvw.cac.cornell.edu/topics CAC Virtual Workshops]
